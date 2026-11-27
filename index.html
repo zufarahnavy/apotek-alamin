@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="id" data-animasi="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- =========================================================
+       PENGATURAN — cukup ubah bagian ini
+       ========================================================= -->
+  <script>
+    var PENGATURAN = {
+      // URL Web App Google Apps Script (berakhiran /exec). Lihat PANDUAN-DEPLOY.md langkah 1.
+      GAS_URL: 'https://script.google.com/macros/s/AKfycbztWX2BS1FfJFfakN2sRsXfUjbZgU1VyNJZrb8uzJQli8BOaIX6A0UrI1NCm9dYekNE/exec',
+      // Nomor WhatsApp admin (format internasional, tanpa + dan spasi)
+      WA_NOMOR: '6289673657700',
+      // Alamat Blogger. Biarkan kosong '' bila belum ada: menu "Blog" menuju bagian Edukasi.
+      BLOG_URL: '',
+      // Ubah ke true setelah 3 foto Canva disimpan di assets/img/
+      // (foto-apoteker.jpg, foto-konsultasi.jpg, foto-apoteker-potret.jpg)
+      FOTO_CANVA: true,
+      // Lama tiap slide di banner (milidetik)
+      LAMA_SLIDE: 6500,
+      // Batas waktu kirim formulir (milidetik)
+      BATAS_WAKTU: 15000
+    };
+  </script>
+
+  <!-- ===================== SEO ===================== -->
+  <title>Apotek Al Amin Bondowoso | Apotek Keluarga Sejak 2014, Konsultasi Apoteker Gratis</title>
+  <meta name="description" content="Apotek Al Amin, apotek keluarga Bondowoso sejak 2014 dengan 3 cabang. Obat resep, vitamin, suplemen &amp; alat kesehatan 100% original, plus konsultasi apoteker gratis via WhatsApp.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="PT Alamin Farma">
+  <meta name="theme-color" content="#F7931E">
+  <meta name="format-detection" content="telephone=no">
+  <!-- GANTI SEMUA "https://USERNAME.github.io/apotek-alamin/" (pakai Find & Replace / Ctrl+H) dengan alamat situs Anda atau domain sendiri -->
+  <link rel="canonical" href="https://USERNAME.github.io/apotek-alamin/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Apotek Al Amin Bondowoso">
+  <meta property="og:title" content="Apotek Al Amin Bondowoso, apotek keluarga sejak 2014">
+  <meta property="og:description" content="Obat &amp; suplemen 100% original di 3 cabang, konsultasi apoteker gratis, dan pre-order obat khusus. Cek stok cukup lewat WhatsApp.">
+  <meta property="og:url" content="https://USERNAME.github.io/apotek-alamin/">
+  <meta property="og:image" content="https://USERNAME.github.io/apotek-alamin/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Apotek Al Amin Bondowoso, apotek keluarga sejak 2014">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apotek Al Amin Bondowoso, apotek keluarga sejak 2014">
+  <meta name="twitter:description" content="Obat &amp; suplemen 100% original, konsultasi apoteker gratis, 3 cabang di Bondowoso.">
+  <meta name="twitter:image" content="https://USERNAME.github.io/apotek-alamin/assets/og-image.jpg">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+
+  <!-- Tailwind CSS (CDN + plugin Forms & Typography) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#FFF8F0', 100: '#FFEEDA', 200: '#FFDDB3', 300: '#FFC47A', 400: '#FFAA36', 500: '#F7931E', 600: '#E0700A', 700: '#B95A08', 800: '#8F460C', 900: '#5E2F0C' },
+            ink: { DEFAULT: '#1F1408', soft: '#55473B', muted: '#7A6B5E' },
+            krem: '#FFF9F2',
+            garis: '#F2E4D3'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+            judul: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          },
+          transitionTimingFunction: { kurva: 'cubic-bezier(.16,1,.3,1)' },
+          boxShadow: {
+            kartu: '0 1px 2px rgba(31,20,8,.04), 0 8px 24px -12px rgba(31,20,8,.10)',
+            angkat: '0 24px 48px -20px rgba(31,20,8,.28), 0 6px 14px -6px rgba(31,20,8,.10)',
+            jingga: '0 14px 30px -14px rgba(224,112,10,.65)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js untuk mockup 3D (dimuat hanya saat bagiannya hampir terlihat) -->
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  } }
+  </script>
+
+  <!-- Mesin gerak (pola modul-responsif): satu kurva, transform & opacity -->
+  <style>
+    :root { --kurva: cubic-bezier(.16,1,.3,1); --kurva-tirai: cubic-bezier(.77,0,.18,1); --durasi: 200ms; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    [x-cloak] { display: none !important; }
+    ::selection { background: #FFDDB3; color: #1F1408; }
+    :focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(247,147,30,.45); border-radius: 10px; }
+    section[id] { scroll-margin-top: 80px; }
+    h1, h2, h3, .font-judul { font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: -.015em; }
+
+    @keyframes fadeInUp { from { opacity: 0; transform: translate3d(0,14px,0); } to { opacity: 1; transform: none; } }
+    @keyframes muncul { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes putar { to { transform: rotate(360deg); } }
+    @keyframes denyut { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.7); opacity: 0; } }
+    @keyframes melayang { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-8px,0); } }
+
+    /* Muncul saat digulir */
+    .js .reveal { opacity: 0; transform: translate3d(0,14px,0); }
+    .js .reveal.terlihat { animation: fadeInUp .45s var(--kurva) both; animation-delay: var(--d, 0ms); }
+
+    /* Tombol & kartu */
+    .btn { transition: transform .2s var(--kurva), opacity .2s var(--kurva), box-shadow .2s var(--kurva), background-color .2s var(--kurva), color .2s var(--kurva), border-color .2s var(--kurva); -webkit-tap-highlight-color: transparent; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(.98); transition-duration: .08s; }
+    .btn[disabled] { pointer-events: none; opacity: .75; }
+    .kartu-hover { transition: transform .2s var(--kurva), box-shadow .2s var(--kurva), border-color .2s var(--kurva); }
+    .kartu-hover:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -20px rgba(31,20,8,.28), 0 6px 14px -6px rgba(31,20,8,.10); border-color: #FFDDB3; }
+    .panah { transition: transform .2s var(--kurva); }
+    .group:hover .panah { transform: translateX(3px); }
+
+    /* ---------- SLIDESHOW HERO ---------- */
+    .slider { isolation: isolate; touch-action: pan-y; }
+    .slide { position: absolute; inset: 0; visibility: hidden; z-index: 0; }
+    .slide.aktif { visibility: visible; z-index: 2; }
+    .slide.keluar { visibility: visible; z-index: 1; }
+    .slide-dalam { position: absolute; inset: 0; overflow: hidden; }
+    .slide-dalam img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
+    .slide.aktif .slide-dalam img { animation: kenBurns 9s linear both; }
+    @keyframes kenBurns { from { transform: scale(1.04); } to { transform: scale(1.13); } }
+    .slide.masuk-kanan { animation: tiraiKanan 1.2s var(--kurva-tirai) both; }
+    .slide.masuk-kiri { animation: tiraiKiri 1.2s var(--kurva-tirai) both; }
+    @keyframes tiraiKanan { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes tiraiKiri { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    .slide.masuk-kanan .slide-dalam { animation: parallaxKanan 1.2s var(--kurva-tirai) both; }
+    .slide.masuk-kiri .slide-dalam { animation: parallaxKiri 1.2s var(--kurva-tirai) both; }
+    @keyframes parallaxKanan { from { transform: translate3d(22%,0,0); } to { transform: none; } }
+    @keyframes parallaxKiri { from { transform: translate3d(-22%,0,0); } to { transform: none; } }
+    .slide.keluar-kiri .slide-dalam { animation: keluarKiri 1.2s var(--kurva-tirai) both; }
+    .slide.keluar-kanan .slide-dalam { animation: keluarKanan 1.2s var(--kurva-tirai) both; }
+    @keyframes keluarKiri { to { transform: translate3d(-14%,0,0); } }
+    @keyframes keluarKanan { to { transform: translate3d(14%,0,0); } }
+    .slide.keluar::after { content: ''; position: absolute; inset: 0; background: #1F1408; animation: redup 1.2s var(--kurva-tirai) both; }
+    @keyframes redup { from { opacity: 0; } to { opacity: .4; } }
+    .slide-teks .baris { display: block; overflow: hidden; padding-bottom: .06em; }
+    .slide-teks .baris > span { display: inline-block; transform: translate3d(0,108%,0); }
+    .slide.aktif .slide-teks .baris > span { animation: naikTeks .9s var(--kurva) both; animation-delay: calc(.5s + var(--i, 0) * 90ms); }
+    @keyframes naikTeks { to { transform: none; } }
+    .slide-teks { opacity: 0; }
+    .slide.aktif .slide-teks { animation: muncul .5s var(--kurva) .35s both; }
+    .titik-slide .isi { transform: scaleX(0); transform-origin: left center; }
+
+    /* Pola titik dekoratif ala referensi */
+    .pola-titik { background-image: radial-gradient(#F7931E 1.4px, transparent 1.6px); background-size: 16px 16px; }
+
+    /* Panel 3D */
+    .panggung-3d canvas { position: absolute; inset: 0; }
+    .panggung-3d .cadangan-3d { transition: opacity .6s var(--kurva); }
+    .panggung-3d.siap-3d .cadangan-3d { opacity: 0; }
+
+    /* Embed Instagram */
+    .ig-slot .instagram-media { margin: 0 auto !important; }
+    .ig-cadangan { all: unset; display: block; }
+
+    /* Cincin denyut tombol WhatsApp melayang */
+    .denyut::before { content: ''; position: absolute; inset: 0; border-radius: 999px; background: #F7931E; animation: denyut 2.2s ease-out infinite; z-index: -1; }
+
+    .pemutar { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: putar .7s linear infinite; }
+    .fld .galat { display: none; }
+    .fld.salah .galat { display: block; }
+    .fld.salah input, .fld.salah select, .fld.salah textarea { border-color: #FCA5A5 !important; box-shadow: 0 0 0 3px rgba(239,68,68,.12) !important; }
+    .geser-hp { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .geser-hp::-webkit-scrollbar { display: none; }
+    .kotak-modal { transition: transform var(--durasi) var(--kurva), opacity var(--durasi) var(--kurva); }
+
+    :root[data-animasi="mati"] *, :root[data-animasi="mati"] *::before, :root[data-animasi="mati"] *::after { animation: none !important; transition: none !important; }
+    :root[data-animasi="mati"] .reveal, :root[data-animasi="mati"] .slide-teks { opacity: 1 !important; transform: none !important; }
+    :root[data-animasi="mati"] .slide-teks .baris > span { transform: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+      .pemutar { animation-duration: 1s !important; animation-iteration-count: infinite !important; }
+      .denyut::before { animation: none !important; }
+    }
+  </style>
+
+  <!-- Data terstruktur (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://USERNAME.github.io/apotek-alamin/#organisasi",
+        "name": "Apotek Al Amin Bondowoso",
+        "legalName": "PT Alamin Farma",
+        "alternateName": ["Al Amin Farma", "Apotik Al Amin Group"],
+        "foundingDate": "2014",
+        "url": "https://USERNAME.github.io/apotek-alamin/",
+        "logo": "https://USERNAME.github.io/apotek-alamin/assets/logo-al-amin-farma.jpg",
+        "slogan": "Kesehatan Anda adalah kebanggaan kami",
+        "telephone": "+62-896-7365-7700",
+        "sameAs": ["https://www.instagram.com/alaminfarmabondowoso/", "https://www.tiktok.com/@alaminfarmabondowoso"],
+        "contactPoint": { "@type": "ContactPoint", "telephone": "+62-896-7365-7700", "contactType": "customer service", "areaServed": "ID", "availableLanguage": ["id"] }
+      },
+      {
+        "@type": "Pharmacy",
+        "name": "Apotek Al Amin",
+        "parentOrganization": { "@id": "https://USERNAME.github.io/apotek-alamin/#organisasi" },
+        "image": "https://USERNAME.github.io/apotek-alamin/assets/img/toko-al-amin.jpg",
+        "telephone": "+62-896-7365-7700",
+        "address": { "@type": "PostalAddress", "streetAddress": "Jl. Imam Bonjol PJKA No.3, Kademangan", "addressLocality": "Bondowoso", "addressRegion": "Jawa Timur", "addressCountry": "ID" }
+      },
+      {
+        "@type": "Pharmacy",
+        "name": "Apotek Al Amin 1",
+        "parentOrganization": { "@id": "https://USERNAME.github.io/apotek-alamin/#organisasi" },
+        "image": "https://USERNAME.github.io/apotek-alamin/assets/img/toko-al-amin-1.jpg",
+        "telephone": "+62-896-7365-7700",
+        "address": { "@type": "PostalAddress", "streetAddress": "Jl. Raya Situbondo No.5, Gardu Atak, Jurang Sapi", "addressLocality": "Tapen, Bondowoso", "addressRegion": "Jawa Timur", "addressCountry": "ID" }
+      },
+      {
+        "@type": "Pharmacy",
+        "name": "Apotek Al Amin 2",
+        "parentOrganization": { "@id": "https://USERNAME.github.io/apotek-alamin/#organisasi" },
+        "image": "https://USERNAME.github.io/apotek-alamin/assets/img/toko-al-amin-2.jpg",
+        "telephone": "+62-896-7365-7700",
+        "address": { "@type": "PostalAddress", "streetAddress": "Jl. Diponegoro No.28, Purbosari, Kotakulon", "addressLocality": "Bondowoso", "addressRegion": "Jawa Timur", "addressCountry": "ID" }
+      },
+      {
+        "@type": "WebSite",
+        "name": "Apotek Al Amin Bondowoso",
+        "url": "https://USERNAME.github.io/apotek-alamin/",
+        "inLanguage": "id-ID",
+        "publisher": { "@id": "https://USERNAME.github.io/apotek-alamin/#organisasi" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Apakah konsultasi dengan apoteker benar-benar gratis?", "acceptedAnswer": { "@type": "Answer", "text": "Ya. Konsultasi seputar obat, vitamin, dan suplemen gratis, langsung di apotek atau lewat WhatsApp. Tidak ada kewajiban membeli." } },
+          { "@type": "Question", "name": "Bagaimana cara cek stok obat sebelum datang?", "acceptedAnswer": { "@type": "Answer", "text": "Kirim nama obat atau foto kemasan/resep ke WhatsApp admin 0896-7365-7700. Admin mengecek ketersediaannya di cabang tujuan Anda." } },
+          { "@type": "Question", "name": "Obat yang saya cari tidak tersedia. Bisa dipesankan?", "acceptedAnswer": { "@type": "Answer", "text": "Bisa. Tunjukkan resep atau foto kemasan obatnya, tim kami melacak ketersediaannya dari distributor resmi, lalu mengabari Anda begitu obat siap diambil." } },
+          { "@type": "Question", "name": "Apakah obat di Apotek Al Amin asli?", "acceptedAnswer": { "@type": "Answer", "text": "Ya. Semua produk dijamin 100% original dari distributor resmi, mulai dari obat resep, suplemen, hingga obat herbal." } },
+          { "@type": "Question", "name": "Apakah bisa menebus resep dokter?", "acceptedAnswer": { "@type": "Answer", "text": "Bisa. Bawa resep asli ke cabang terdekat. Sesuai aturan, obat keras (bertanda huruf K dalam lingkaran merah) hanya dapat diserahkan dengan resep dokter." } },
+          { "@type": "Question", "name": "Di mana saja lokasi Apotek Al Amin?", "acceptedAnswer": { "@type": "Answer", "text": "Ada 3 cabang: Jl. Imam Bonjol PJKA No.3 Kademangan; Jl. Raya Situbondo No.5 Jurang Sapi, Tapen; dan Jl. Diponegoro No.28 Kotakulon, Bondowoso." } },
+          { "@type": "Question", "name": "Jam berapa Apotek Al Amin buka?", "acceptedAnswer": { "@type": "Answer", "text": "Jam operasional dapat berbeda di setiap cabang. Hubungi admin WhatsApp kami untuk memastikan sebelum berkunjung." } }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/lucide@1.82.0/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.5/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-white font-sans text-[16px] text-ink" x-data="halaman" @keydown.escape.window="tutupSemua()">
+
+  <!-- ===================== IKON (SVG SPRITE) ===================== -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="196 253 692 426">
+      <g fill="currentColor" stroke="currentColor" stroke-width="10" stroke-linejoin="round">
+        <path fill-rule="evenodd" d="M432 262 L205 670 L662 670 Z M400 440 L463 440 L463 510 L527 510 L527 577 L463 577 L463 640 L400 640 L400 577 L335 577 L335 510 L400 510 Z"/>
+        <path d="M645 262 L878 670 L722 670 L572 393 Z"/>
+      </g>
+    </symbol>
+    <symbol id="ikon-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="ikon-ig" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+    <symbol id="ikon-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  </svg>
+
+  <a href="#utama" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Lewati ke konten utama</a>
+
+  <!-- ===================== 1. NAVBAR ===================== -->
+  <header class="sticky top-0 z-50 border-b bg-white/95 transition-[border-color,box-shadow] duration-200 ease-kurva" :class="tergulir ? 'border-garis shadow-kartu' : 'border-transparent'">
+    <nav class="mx-auto flex h-[72px] max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8" aria-label="Navigasi utama">
+      <a href="#beranda" class="flex shrink-0 items-center gap-2.5" aria-label="Apotek Al Amin, ke beranda">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-b from-brand-400 to-brand-500 text-white">
+          <svg class="h-[18px] w-[30px]" aria-hidden="true"><use href="#logo-mark"/></svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block font-judul text-[15px] font-bold text-ink">Apotek Al Amin</span>
+          <span class="block text-[12px] font-medium text-brand-700">Bondowoso · sejak 2014</span>
+        </span>
+      </a>
+
+      <ul class="mx-auto hidden items-center gap-7 lg:flex">
+        <li><a href="#beranda" class="relative py-2 text-[14px] font-medium text-ink-soft transition-colors duration-200 hover:text-ink" :class="aktif === 'beranda' && '!text-ink'">Beranda<span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-brand-500 transition-transform duration-200 ease-kurva" :class="aktif === 'beranda' ? 'scale-x-100' : 'scale-x-0'"></span></a></li>
+        <li><a href="#layanan" class="relative py-2 text-[14px] font-medium text-ink-soft transition-colors duration-200 hover:text-ink" :class="aktif === 'layanan' && '!text-ink'">Layanan<span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-brand-500 transition-transform duration-200 ease-kurva" :class="aktif === 'layanan' ? 'scale-x-100' : 'scale-x-0'"></span></a></li>
+        <li><a href="#cabang" class="relative py-2 text-[14px] font-medium text-ink-soft transition-colors duration-200 hover:text-ink" :class="aktif === 'cabang' && '!text-ink'">Cabang<span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-brand-500 transition-transform duration-200 ease-kurva" :class="aktif === 'cabang' ? 'scale-x-100' : 'scale-x-0'"></span></a></li>
+        <li><a href="#edukasi" class="relative py-2 text-[14px] font-medium text-ink-soft transition-colors duration-200 hover:text-ink" :class="aktif === 'edukasi' && '!text-ink'">Edukasi<span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-brand-500 transition-transform duration-200 ease-kurva" :class="aktif === 'edukasi' ? 'scale-x-100' : 'scale-x-0'"></span></a></li>
+        <li><a href="#faq" class="relative py-2 text-[14px] font-medium text-ink-soft transition-colors duration-200 hover:text-ink" :class="aktif === 'faq' && '!text-ink'">FAQ<span class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-brand-500 transition-transform duration-200 ease-kurva" :class="aktif === 'faq' ? 'scale-x-100' : 'scale-x-0'"></span></a></li>
+        <li><a href="#edukasi" data-blog class="py-2 text-[14px] font-medium text-ink-soft transition-colors duration-200 hover:text-ink">Blog</a></li>
+      </ul>
+
+      <div class="ml-auto flex items-center gap-2 lg:ml-0">
+        <button type="button" class="btn grid h-11 w-11 place-items-center rounded-full text-ink-soft hover:bg-brand-50 hover:text-ink" @click="cekStok = true" aria-label="Cek stok obat">
+          <i data-lucide="search" class="h-5 w-5"></i>
+        </button>
+        <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin konsultasi gratis dengan apoteker." target="_blank" rel="noopener"
+           class="btn group hidden items-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-[14px] font-semibold text-ink shadow-jingga hover:bg-brand-400 sm:inline-flex">
+          Konsultasi Gratis <i data-lucide="arrow-right" class="panah h-4 w-4"></i>
+        </a>
+        <button type="button" class="btn grid h-11 w-11 place-items-center rounded-full border border-garis bg-white text-ink lg:hidden"
+                @click="menuBuka = !menuBuka" :aria-expanded="menuBuka.toString()" aria-controls="menu-hp" aria-label="Buka menu">
+          <span x-show="!menuBuka"><i data-lucide="menu" class="h-5 w-5"></i></span>
+          <span x-show="menuBuka" x-cloak><i data-lucide="x" class="h-5 w-5"></i></span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="menu-hp" x-show="menuBuka" x-cloak @click.outside="menuBuka = false"
+         x-transition:enter="transition duration-200 ease-kurva" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:leave="transition duration-150 ease-kurva" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+         class="border-t border-garis bg-white px-4 pb-6 pt-2 shadow-angkat lg:hidden">
+      <ul class="divide-y divide-garis" @click="if ($event.target.closest('a')) menuBuka = false">
+        <li><a href="#beranda" class="flex items-center justify-between py-4 text-[16px] font-medium text-ink">Beranda <i data-lucide="chevron-right" class="h-4 w-4 text-brand-600"></i></a></li>
+        <li><a href="#layanan" class="flex items-center justify-between py-4 text-[16px] font-medium text-ink">Layanan &amp; produk <i data-lucide="chevron-right" class="h-4 w-4 text-brand-600"></i></a></li>
+        <li><a href="#cabang" class="flex items-center justify-between py-4 text-[16px] font-medium text-ink">Lokasi cabang <i data-lucide="chevron-right" class="h-4 w-4 text-brand-600"></i></a></li>
+        <li><a href="#edukasi" class="flex items-center justify-between py-4 text-[16px] font-medium text-ink">Edukasi <i data-lucide="chevron-right" class="h-4 w-4 text-brand-600"></i></a></li>
+        <li><a href="#faq" class="flex items-center justify-between py-4 text-[16px] font-medium text-ink">FAQ <i data-lucide="chevron-right" class="h-4 w-4 text-brand-600"></i></a></li>
+        <li><a href="#edukasi" data-blog class="flex items-center justify-between py-4 text-[16px] font-medium text-ink">Blog <i data-lucide="chevron-right" class="h-4 w-4 text-brand-600"></i></a></li>
+      </ul>
+      <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin konsultasi gratis dengan apoteker." target="_blank" rel="noopener"
+         class="btn mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3.5 text-[15px] font-semibold text-ink shadow-jingga">
+        <svg class="h-5 w-5" aria-hidden="true"><use href="#ikon-wa"/></svg> Konsultasi gratis via WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="utama" tabindex="-1" class="outline-none">
+
+    <!-- ===================== 2. HERO + SLIDESHOW ===================== -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-[#FFF4E8] via-krem to-white">
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-24 lg:pt-16">
+
+        <!-- Teks -->
+        <div class="order-2 lg:order-1 lg:col-span-5">
+          <p class="reveal text-[13px] font-semibold uppercase tracking-[.14em] text-brand-700">Kesehatan Anda, kebanggaan kami</p>
+          <h1 class="reveal mt-4 text-[2.5rem] font-bold leading-[1.08] text-ink sm:text-[3.4rem] lg:text-[3.6rem]" style="--d:60ms">
+            Apotek keluarga<br>
+            <span class="text-brand-600">Bondowoso <span class="whitespace-nowrap">sejak 2014</span></span>
+          </h1>
+          <p class="reveal mt-5 max-w-md text-[17px] leading-relaxed text-ink-soft" style="--d:120ms">
+            Obat resep, vitamin, suplemen, sampai alat kesehatan. Semuanya 100% original dari distributor resmi. Bingung soal obat? Tanya apoteker kami, gratis.
+          </p>
+          <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row" style="--d:180ms">
+            <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin konsultasi gratis dengan apoteker." target="_blank" rel="noopener"
+               class="btn group inline-flex items-center justify-center gap-2.5 rounded-full bg-brand-500 px-7 py-4 text-[15px] font-semibold text-ink shadow-jingga hover:bg-brand-400">
+              <svg class="h-5 w-5" aria-hidden="true"><use href="#ikon-wa"/></svg> Konsultasi Gratis <i data-lucide="arrow-right" class="panah h-4 w-4"></i>
+            </a>
+            <button type="button" @click="cekStok = true" class="btn inline-flex items-center justify-center gap-2 rounded-full border border-ink/10 bg-white px-7 py-4 text-[15px] font-semibold text-ink hover:border-brand-300">
+              <i data-lucide="search" class="h-5 w-5 text-brand-600"></i> Cek Stok Obat
+            </button>
+          </div>
+          <ul class="reveal mt-10 grid grid-cols-3 gap-4 border-t border-garis pt-6" style="--d:240ms">
+            <li class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-brand-600 shadow-kartu"><i data-lucide="calendar-check" class="h-5 w-5"></i></span>
+              <span class="text-[13px] leading-snug text-ink-soft"><b class="block font-semibold text-ink">Sejak 2014</b>PT Alamin Farma</span>
+            </li>
+            <li class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-brand-600 shadow-kartu"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
+              <span class="text-[13px] leading-snug text-ink-soft"><b class="block font-semibold text-ink">100% Original</b>Distributor resmi</span>
+            </li>
+            <li class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-brand-600 shadow-kartu"><i data-lucide="map-pin" class="h-5 w-5"></i></span>
+              <span class="text-[13px] leading-snug text-ink-soft"><b class="block font-semibold text-ink">3 Cabang</b>Bondowoso &amp; Tapen</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Slideshow -->
+        <div class="order-1 lg:order-2 lg:col-span-7">
+          <div class="relative lg:pl-6">
+            <div class="pointer-events-none absolute -right-10 -top-10 h-[70%] w-[75%] rounded-[48%_52%_40%_60%/50%_40%_60%_50%] bg-brand-100" aria-hidden="true"></div>
+            <div class="pola-titik pointer-events-none absolute -left-2 bottom-6 hidden h-28 w-28 opacity-40 lg:block" aria-hidden="true"></div>
+
+            <div id="slider" class="slider relative aspect-square overflow-hidden rounded-[24px] bg-brand-100 shadow-angkat sm:aspect-[4/3] sm:rounded-[32px] lg:aspect-[6/5]"
+                 role="region" aria-roledescription="carousel" aria-label="Sorotan Apotek Al Amin" tabindex="0">
+
+              <div class="slide aktif" role="group" aria-roledescription="slide" aria-label="1 dari 5">
+                <div class="slide-dalam"><img src="assets/img/render-brand.webp" data-foto="assets/img/foto-apoteker.jpg" alt="Pelayanan Apotek Al Amin Bondowoso" style="object-position:70% 50%" fetchpriority="high" decoding="async"></div>
+                <div class="slide-teks absolute bottom-3 left-3 right-3 max-w-sm rounded-2xl bg-white/90 p-3.5 shadow-kartu sm:bottom-6 sm:left-6 sm:right-auto sm:p-5">
+                  <p class="text-[11px] font-semibold uppercase tracking-[.12em] text-brand-700 sm:text-[12px]"><span class="baris"><span>PT Alamin Farma · sejak 2014</span></span></p>
+                  <p class="mt-1 font-judul text-[16px] font-bold leading-snug text-ink sm:text-[22px]"><span class="baris"><span style="--i:1">Melayani keluarga Bondowoso</span></span><span class="baris"><span style="--i:2">lebih dari sepuluh tahun.</span></span></p>
+                </div>
+              </div>
+
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="2 dari 5" aria-hidden="true">
+                <div class="slide-dalam"><img src="assets/img/render-konsultasi.webp" data-foto="assets/img/foto-konsultasi.jpg" alt="Konsultasi gratis dengan apoteker Apotek Al Amin" style="object-position:62% 50%" decoding="async"></div>
+                <div class="slide-teks absolute bottom-3 left-3 right-3 max-w-sm rounded-2xl bg-white/90 p-3.5 shadow-kartu sm:bottom-6 sm:left-6 sm:right-auto sm:p-5">
+                  <p class="text-[11px] font-semibold uppercase tracking-[.12em] text-brand-700 sm:text-[12px]"><span class="baris"><span>Konsultasi apoteker</span></span></p>
+                  <p class="mt-1 font-judul text-[16px] font-bold leading-snug text-ink sm:text-[22px]"><span class="baris"><span style="--i:1">Tanya soal obat, gratis.</span></span><span class="baris"><span style="--i:2">Di apotek atau via WhatsApp.</span></span></p>
+                </div>
+              </div>
+
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="3 dari 5" aria-hidden="true">
+                <div class="slide-dalam"><img src="assets/img/render-vitamin.webp" alt="Vitamin dan suplemen original di Apotek Al Amin" decoding="async"></div>
+                <div class="slide-teks absolute bottom-3 left-3 right-3 max-w-sm rounded-2xl bg-white/90 p-3.5 shadow-kartu sm:bottom-6 sm:left-6 sm:right-auto sm:p-5">
+                  <p class="text-[11px] font-semibold uppercase tracking-[.12em] text-brand-700 sm:text-[12px]"><span class="baris"><span>Vitamin &amp; suplemen</span></span></p>
+                  <p class="mt-1 font-judul text-[16px] font-bold leading-snug text-ink sm:text-[22px]"><span class="baris"><span style="--i:1">Daya tahan keluarga,</span></span><span class="baris"><span style="--i:2">dari produk yang terjamin asli.</span></span></p>
+                </div>
+              </div>
+
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="4 dari 5" aria-hidden="true">
+                <div class="slide-dalam"><img src="assets/img/render-alkes.webp" alt="Alat kesehatan seperti termometer dan alat suntik" decoding="async"></div>
+                <div class="slide-teks absolute bottom-3 left-3 right-3 max-w-sm rounded-2xl bg-white/90 p-3.5 shadow-kartu sm:bottom-6 sm:left-6 sm:right-auto sm:p-5">
+                  <p class="text-[11px] font-semibold uppercase tracking-[.12em] text-brand-700 sm:text-[12px]"><span class="baris"><span>Alat kesehatan</span></span></p>
+                  <p class="mt-1 font-judul text-[16px] font-bold leading-snug text-ink sm:text-[22px]"><span class="baris"><span style="--i:1">Termometer, alat suntik,</span></span><span class="baris"><span style="--i:2">dan kebutuhan medis harian.</span></span></p>
+                </div>
+              </div>
+
+              <div class="slide" role="group" aria-roledescription="slide" aria-label="5 dari 5" aria-hidden="true">
+                <div class="slide-dalam"><img src="assets/img/render-resep.webp" alt="Obat resep dan obat bebas dari distributor resmi" decoding="async"></div>
+                <div class="slide-teks absolute bottom-3 left-3 right-3 max-w-sm rounded-2xl bg-white/90 p-3.5 shadow-kartu sm:bottom-6 sm:left-6 sm:right-auto sm:p-5">
+                  <p class="text-[11px] font-semibold uppercase tracking-[.12em] text-brand-700 sm:text-[12px]"><span class="baris"><span>Obat resep &amp; pre-order</span></span></p>
+                  <p class="mt-1 font-judul text-[16px] font-bold leading-snug text-ink sm:text-[22px]"><span class="baris"><span style="--i:1">Obatnya belum ada?</span></span><span class="baris"><span style="--i:2">Kami pesankan untuk Anda.</span></span></p>
+                </div>
+              </div>
+
+              <!-- Kontrol -->
+              <div class="absolute right-3 top-3 z-10 flex gap-2 sm:right-6 sm:top-6">
+                <button type="button" data-slider="jeda" class="btn grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink shadow-kartu" aria-label="Jeda slideshow">
+                  <span data-ikon-jeda><i data-lucide="pause" class="h-4 w-4"></i></span>
+                  <span data-ikon-putar class="hidden"><i data-lucide="play" class="h-4 w-4"></i></span>
+                </button>
+                <button type="button" data-slider="sebelum" class="btn hidden h-10 w-10 sm:grid place-items-center rounded-full bg-white/90 text-ink shadow-kartu" aria-label="Slide sebelumnya"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>
+                <button type="button" data-slider="berikut" class="btn hidden h-10 w-10 sm:grid place-items-center rounded-full bg-ink text-white shadow-kartu" aria-label="Slide berikutnya"><i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+              </div>
+            </div>
+
+            <!-- Indikator -->
+            <div class="titik-slide relative mt-4 flex gap-2" role="group" aria-label="Pilih slide">
+              <button type="button" data-ke="0" class="group h-6 flex-1" aria-label="Slide 1"><span class="block h-1 overflow-hidden rounded-full bg-brand-200"><span class="isi block h-full rounded-full bg-brand-600"></span></span></button>
+              <button type="button" data-ke="1" class="group h-6 flex-1" aria-label="Slide 2"><span class="block h-1 overflow-hidden rounded-full bg-brand-200"><span class="isi block h-full rounded-full bg-brand-600"></span></span></button>
+              <button type="button" data-ke="2" class="group h-6 flex-1" aria-label="Slide 3"><span class="block h-1 overflow-hidden rounded-full bg-brand-200"><span class="isi block h-full rounded-full bg-brand-600"></span></span></button>
+              <button type="button" data-ke="3" class="group h-6 flex-1" aria-label="Slide 4"><span class="block h-1 overflow-hidden rounded-full bg-brand-200"><span class="isi block h-full rounded-full bg-brand-600"></span></span></button>
+              <button type="button" data-ke="4" class="group h-6 flex-1" aria-label="Slide 5"><span class="block h-1 overflow-hidden rounded-full bg-brand-200"><span class="isi block h-full rounded-full bg-brand-600"></span></span></button>
+            </div>
+
+            <!-- Kartu melayang -->
+            <div class="absolute -left-2 top-8 z-10 hidden items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-angkat xl:flex" style="animation: melayang 6s ease-in-out infinite">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-50 text-brand-600"><i data-lucide="message-circle-heart" class="h-5 w-5"></i></span>
+              <span class="text-[13px] leading-tight"><b class="block font-semibold text-ink">Konsultasi apoteker</b><span class="text-ink-muted">Gratis via WhatsApp</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. KEUNGGULAN (baris kartu ala referensi) ===================== -->
+    <section id="keunggulan" class="bg-white pb-20 pt-4 sm:pb-24">
+      <div class="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 md:grid-cols-3 lg:grid-cols-4 lg:px-8">
+        <figure class="reveal relative min-h-[300px] overflow-hidden rounded-[24px] bg-brand-100 md:col-span-3 md:min-h-[340px] lg:col-span-1">
+          <img src="assets/img/render-produk.webp" data-foto="assets/img/foto-apoteker-potret.jpg" alt="Apoteker Apotek Al Amin" class="absolute inset-0 h-full w-full object-cover" style="object-position:50% 25%" loading="lazy" decoding="async">
+          <figcaption class="absolute inset-x-3 bottom-3 flex items-center gap-2 rounded-xl bg-white/90 px-3 py-2 text-[13px] font-medium text-ink">
+            <i data-lucide="badge-check" class="h-4 w-4 shrink-0 text-brand-600"></i> Dilayani tenaga kefarmasian
+          </figcaption>
+        </figure>
+
+        <article class="reveal kartu-hover flex flex-col rounded-[24px] border border-garis bg-white p-6 shadow-kartu" style="--d:60ms">
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-100"><i data-lucide="stethoscope" class="h-5 w-5"></i></span>
+          <h2 class="mt-5 text-[19px] font-bold text-ink">Konsultasi Gratis</h2>
+          <p class="mt-1 text-[14px] font-semibold text-brand-700">Langsung atau via WhatsApp</p>
+          <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">Tanya dosis, efek samping, interaksi obat, sampai waktu minum yang pas. Tanpa kewajiban membeli.</p>
+          <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin konsultasi gratis dengan apoteker." target="_blank" rel="noopener" class="btn group mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-brand-200 px-4 py-2 text-[14px] font-semibold text-brand-700 hover:bg-brand-50">Tanya Apoteker <i data-lucide="arrow-right" class="panah h-4 w-4"></i></a>
+        </article>
+
+        <article class="reveal kartu-hover flex flex-col rounded-[24px] border border-garis bg-white p-6 shadow-kartu" style="--d:120ms">
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-100"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
+          <h2 class="mt-5 text-[19px] font-bold text-ink">100% Original</h2>
+          <p class="mt-1 text-[14px] font-semibold text-brand-700">Dari distributor resmi</p>
+          <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">Obat resep, suplemen, hingga obat herbal. Keaslian dan kualitasnya terjaga dari gudang sampai ke tangan Anda.</p>
+          <a href="#layanan" class="btn group mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-brand-200 px-4 py-2 text-[14px] font-semibold text-brand-700 hover:bg-brand-50">Lihat Produk <i data-lucide="arrow-right" class="panah h-4 w-4"></i></a>
+        </article>
+
+        <article class="reveal kartu-hover flex flex-col rounded-[24px] border border-garis bg-white p-6 shadow-kartu" style="--d:180ms">
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-100"><i data-lucide="package-search" class="h-5 w-5"></i></span>
+          <h2 class="mt-5 text-[19px] font-bold text-ink">Pre-order Obat</h2>
+          <p class="mt-1 text-[14px] font-semibold text-brand-700">Kami carikan sampai ada</p>
+          <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">Obat yang Anda butuhkan sedang kosong? Kirim resep atau foto kemasannya, kami lacak dari distributor resmi.</p>
+          <a href="#pre-order" class="btn group mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-brand-200 px-4 py-2 text-[14px] font-semibold text-brand-700 hover:bg-brand-50">Cara Pesan <i data-lucide="arrow-right" class="panah h-4 w-4"></i></a>
+        </article>
+      </div>
+    </section>
+
+    <script>
+      // Foto Canva: aktif bila PENGATURAN.FOTO_CANVA = true dan file ada di assets/img/
+      if (PENGATURAN.FOTO_CANVA) document.querySelectorAll('img[data-foto]').forEach(function (im) {
+        var cadangan = im.getAttribute('src');
+        im.onerror = function () { im.onerror = null; im.src = cadangan; };
+        im.src = im.dataset.foto;
+      });
+    </script>
+
+    <!-- ===================== 4. LAYANAN & PRODUK + MOCKUP 3D ===================== -->
+    <section id="layanan" class="bg-krem py-20 sm:py-24">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
+        <div class="reveal order-2 lg:order-1 lg:col-span-5">
+          <div id="panggung-3d" class="panggung-3d relative aspect-square overflow-hidden rounded-[28px] bg-[radial-gradient(circle_at_50%_40%,#FFF8EF,#FFE3C2)] shadow-kartu">
+            <img src="assets/img/render-3d.webp" alt="" class="cadangan-3d absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">
+            <div class="absolute inset-x-4 bottom-4 z-10 flex items-center justify-between gap-3 rounded-2xl bg-white/90 px-4 py-3 shadow-kartu">
+              <span class="text-[13px] leading-snug text-ink-soft"><b class="block font-judul text-[15px] font-bold text-ink">“Kesehatan Anda adalah kebanggaan kami.”</b>Apotek Al Amin</span>
+              <span class="hidden shrink-0 items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-[12px] font-semibold text-brand-700 sm:inline-flex"><i data-lucide="mouse-pointer-2" class="h-3.5 w-3.5"></i> Gerakkan kursor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-1 lg:order-2 lg:col-span-7">
+          <h2 class="reveal text-[2rem] font-bold leading-tight text-ink sm:text-[2.5rem]">Semua kebutuhan sehat,<br class="hidden sm:block"> <span class="text-brand-600">di satu apotek.</span></h2>
+          <p class="reveal mt-4 max-w-xl text-[17px] leading-relaxed text-ink-soft" style="--d:60ms">Dari obat flu untuk si kecil sampai suplemen harian orang tua. Kalau bingung memilih, apoteker kami bantu jelaskan.</p>
+
+          <div class="mt-8 grid grid-cols-2 gap-3 xl:grid-cols-3">
+            <div class="reveal flex flex-col gap-3 rounded-2xl border border-garis bg-white p-4 sm:flex-row" style="--d:0ms">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><i data-lucide="clipboard-list" class="h-5 w-5"></i></span>
+              <span><span class="block text-[12px] font-semibold text-brand-700">Resep dokter</span><b class="block font-judul text-[15px] font-bold text-ink">Obat Resep</b><span class="text-[13px] text-ink-muted">Tebus dengan resep asli</span></span>
+            </div>
+            <div class="reveal flex flex-col gap-3 rounded-2xl border border-garis bg-white p-4 sm:flex-row" style="--d:40ms">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><i data-lucide="pill" class="h-5 w-5"></i></span>
+              <span><span class="block text-[12px] font-semibold text-brand-700">Harian</span><b class="block font-judul text-[15px] font-bold text-ink">Obat Bebas</b><span class="text-[13px] text-ink-muted">Demam, flu, batuk, maag</span></span>
+            </div>
+            <div class="reveal flex flex-col gap-3 rounded-2xl border border-garis bg-white p-4 sm:flex-row" style="--d:80ms">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><i data-lucide="pill-bottle" class="h-5 w-5"></i></span>
+              <span><span class="block text-[12px] font-semibold text-brand-700">Daya tahan</span><b class="block font-judul text-[15px] font-bold text-ink">Vitamin &amp; Suplemen</b><span class="text-[13px] text-ink-muted">Anak, dewasa, lansia</span></span>
+            </div>
+            <div class="reveal flex flex-col gap-3 rounded-2xl border border-garis bg-white p-4 sm:flex-row" style="--d:120ms">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><i data-lucide="leaf" class="h-5 w-5"></i></span>
+              <span><span class="block text-[12px] font-semibold text-brand-700">Alami</span><b class="block font-judul text-[15px] font-bold text-ink">Obat Herbal</b><span class="text-[13px] text-ink-muted">Termasuk sari kurma</span></span>
+            </div>
+            <div class="reveal flex flex-col gap-3 rounded-2xl border border-garis bg-white p-4 sm:flex-row" style="--d:160ms">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><i data-lucide="thermometer" class="h-5 w-5"></i></span>
+              <span><span class="block text-[12px] font-semibold text-brand-700">Medis</span><b class="block font-judul text-[15px] font-bold text-ink">Alat Kesehatan</b><span class="text-[13px] text-ink-muted">Termometer, alat suntik, dll.</span></span>
+            </div>
+            <div class="reveal flex flex-col gap-3 rounded-2xl border border-garis bg-white p-4 sm:flex-row" style="--d:200ms">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><i data-lucide="message-circle-heart" class="h-5 w-5"></i></span>
+              <span><span class="block text-[12px] font-semibold text-brand-700">Gratis</span><b class="block font-judul text-[15px] font-bold text-ink">Konsultasi</b><span class="text-[13px] text-ink-muted">Dengan apoteker</span></span>
+            </div>
+          </div>
+
+          <div class="reveal mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" style="--d:120ms">
+            <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin tanya harga dan ketersediaan produk." target="_blank" rel="noopener" class="btn group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[15px] font-semibold text-white hover:bg-ink/90">
+              Tanya harga &amp; stok <i data-lucide="arrow-right" class="panah h-4 w-4"></i>
+            </a>
+            <p class="text-[14px] text-ink-muted">Harga mengikuti produk dan stok terbaru.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. PRE-ORDER (masalah → solusi) ===================== -->
+    <section id="pre-order" class="bg-white py-20 sm:py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-5">
+          <h2 class="reveal text-[2rem] font-bold leading-tight text-ink sm:text-[2.5rem]">Sudah keliling apotek,<br class="hidden sm:block"> <span class="text-brand-600">obatnya tetap kosong?</span></h2>
+          <p class="reveal mt-4 text-[17px] leading-relaxed text-ink-soft" style="--d:60ms">Tidak perlu jalan jauh lagi. Tim kami siap memesankan obat khusus untuk Anda sampai barangnya siap diambil di cabang terdekat.</p>
+          <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin pre-order obat. Berikut resep/foto kemasannya:" target="_blank" rel="noopener" class="reveal btn group mt-8 inline-flex items-center gap-2.5 rounded-full bg-brand-500 px-7 py-4 text-[15px] font-semibold text-ink shadow-jingga hover:bg-brand-400" style="--d:120ms">
+            <svg class="h-5 w-5" aria-hidden="true"><use href="#ikon-wa"/></svg> Pesan Obat Khusus <i data-lucide="arrow-right" class="panah h-4 w-4"></i>
+          </a>
+        </div>
+        <ol class="relative grid gap-4 lg:col-span-7">
+          <li class="reveal flex gap-5 rounded-[24px] border border-garis bg-krem p-6">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-500 font-judul text-[18px] font-bold text-ink">1</span>
+            <span><b class="block font-judul text-[18px] font-bold text-ink">Tunjukkan resep atau foto kemasan</b><span class="mt-1 block text-[15px] leading-relaxed text-ink-soft">Kirim lewat WhatsApp atau bawa langsung ke cabang. Foto kemasan lama juga boleh.</span></span>
+          </li>
+          <li class="reveal flex gap-5 rounded-[24px] border border-garis bg-krem p-6" style="--d:80ms">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-500 font-judul text-[18px] font-bold text-ink">2</span>
+            <span><b class="block font-judul text-[18px] font-bold text-ink">Kami lacak dari distributor resmi</b><span class="mt-1 block text-[15px] leading-relaxed text-ink-soft">Tim kami langsung mengecek ketersediaannya, jadi obat yang datang tetap terjamin asli.</span></span>
+          </li>
+          <li class="reveal flex gap-5 rounded-[24px] border border-garis bg-krem p-6" style="--d:160ms">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-500 font-judul text-[18px] font-bold text-ink">3</span>
+            <span><b class="block font-judul text-[18px] font-bold text-ink">Kami kabari saat obat siap diambil</b><span class="mt-1 block text-[15px] leading-relaxed text-ink-soft">Anda tinggal datang ke cabang pilihan. Tidak perlu bolak-balik bertanya.</span></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 6. CABANG (ala kartu dokter referensi) ===================== -->
+    <section id="cabang" class="bg-krem py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <h2 class="reveal text-[2rem] font-bold leading-tight text-ink sm:text-[2.5rem]">Tiga cabang,<br class="hidden sm:block"> <span class="text-brand-600">dekat dari rumah.</span></h2>
+            <p class="reveal mt-4 text-[17px] leading-relaxed text-ink-soft" style="--d:60ms">Warga Kademangan, Tapen, sampai Kotakulon tidak perlu jalan jauh untuk mendapatkan obat resmi dan vitamin lengkap.</p>
+            <p class="reveal mt-6 flex items-start gap-2 text-[14px] text-ink-muted" style="--d:120ms"><i data-lucide="clock" class="mt-0.5 h-4 w-4 shrink-0 text-brand-600"></i> Jam buka tiap cabang bisa berbeda. Konfirmasi dulu ke admin WhatsApp sebelum berkunjung.</p>
+            <div class="mt-6 flex gap-2 lg:hidden">
+              <button type="button" class="btn grid h-11 w-11 place-items-center rounded-full border border-garis bg-white text-ink" @click="$refs.daftarCabang.scrollBy({ left: -280, behavior: 'smooth' })" aria-label="Cabang sebelumnya"><i data-lucide="arrow-left" class="h-4 w-4"></i></button>
+              <button type="button" class="btn grid h-11 w-11 place-items-center rounded-full bg-ink text-white" @click="$refs.daftarCabang.scrollBy({ left: 280, behavior: 'smooth' })" aria-label="Cabang berikutnya"><i data-lucide="arrow-right" class="h-4 w-4"></i></button>
+            </div>
+          </div>
+
+          <div x-ref="daftarCabang" class="geser-hp -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 lg:col-span-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
+            <article class="reveal kartu-hover flex w-[78%] shrink-0 snap-center flex-col items-center rounded-[24px] border bg-white p-6 text-center shadow-kartu sm:w-[46%] lg:w-auto" :class="peta === 0 ? 'border-brand-300' : 'border-garis'">
+              <span class="relative grid h-28 w-28 place-items-center rounded-full bg-brand-100 p-1.5"><img src="assets/img/toko-al-amin.jpg" alt="Tampak depan Apotek Al Amin, Kademangan" class="h-full w-full rounded-full object-cover" loading="lazy" width="104" height="104"></span>
+              <h3 class="mt-5 text-[18px] font-bold text-ink">Apotek Al Amin</h3>
+              <p class="text-[14px] font-semibold text-brand-700">Kademangan</p>
+              <p class="mt-3 flex-1 text-[14px] leading-relaxed text-ink-soft">Jl. Imam Bonjol PJKA No.3, Kademangan, Kec. Bondowoso</p>
+              <p class="mt-2 text-[12px] text-ink-muted">Dekat Kampung Arab, Tamansari, Tenggarang</p>
+              <div class="mt-5 flex w-full flex-col gap-2">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Apotek%20Al%20Amin%20Jl.%20Imam%20Bonjol%20No.3%20Kademangan%20Bondowoso" target="_blank" rel="noopener" class="btn group inline-flex items-center justify-center gap-2 rounded-full border border-brand-200 px-4 py-2.5 text-[14px] font-semibold text-brand-700 hover:bg-brand-50">Petunjuk Arah <i data-lucide="arrow-right" class="panah h-4 w-4"></i></a>
+                <button type="button" class="text-[13px] font-semibold text-ink-muted underline-offset-4 hover:text-ink hover:underline" @click="peta = 0; document.getElementById('peta-cabang').scrollIntoView({ behavior: 'smooth', block: 'center' })">Lihat di peta</button>
+              </div>
+            </article>
+            <article class="reveal kartu-hover flex w-[78%] shrink-0 snap-center flex-col items-center rounded-[24px] border bg-white p-6 text-center shadow-kartu sm:w-[46%] lg:w-auto" style="--d:60ms" :class="peta === 1 ? 'border-brand-300' : 'border-garis'">
+              <span class="relative grid h-28 w-28 place-items-center rounded-full bg-brand-100 p-1.5"><img src="assets/img/toko-al-amin-1.jpg" alt="Tampak depan Apotek Al Amin 1, Tapen" class="h-full w-full rounded-full object-cover" loading="lazy" width="104" height="104"></span>
+              <h3 class="mt-5 text-[18px] font-bold text-ink">Apotek Al Amin 1</h3>
+              <p class="text-[14px] font-semibold text-brand-700">Tapen</p>
+              <p class="mt-3 flex-1 text-[14px] leading-relaxed text-ink-soft">Jl. Raya Situbondo No.5, Gardu Atak, Jurang Sapi, Kec. Tapen</p>
+              <p class="mt-2 text-[12px] text-ink-muted">Dekat Wonosari, Tegal Ampel, Prajekan</p>
+              <div class="mt-5 flex w-full flex-col gap-2">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Apotek%20Al%20Amin%201%20Jl.%20Raya%20Situbondo%20No.5%20Jurang%20Sapi%20Tapen%20Bondowoso" target="_blank" rel="noopener" class="btn group inline-flex items-center justify-center gap-2 rounded-full border border-brand-200 px-4 py-2.5 text-[14px] font-semibold text-brand-700 hover:bg-brand-50">Petunjuk Arah <i data-lucide="arrow-right" class="panah h-4 w-4"></i></a>
+                <button type="button" class="text-[13px] font-semibold text-ink-muted underline-offset-4 hover:text-ink hover:underline" @click="peta = 1; document.getElementById('peta-cabang').scrollIntoView({ behavior: 'smooth', block: 'center' })">Lihat di peta</button>
+              </div>
+            </article>
+            <article class="reveal kartu-hover flex w-[78%] shrink-0 snap-center flex-col items-center rounded-[24px] border bg-white p-6 text-center shadow-kartu sm:w-[46%] lg:w-auto" style="--d:120ms" :class="peta === 2 ? 'border-brand-300' : 'border-garis'">
+              <span class="relative grid h-28 w-28 place-items-center rounded-full bg-brand-100 p-1.5"><img src="assets/img/toko-al-amin-2.jpg" alt="Tampak depan Apotek Al Amin 2, Kotakulon" class="h-full w-full rounded-full object-cover" loading="lazy" width="104" height="104"></span>
+              <h3 class="mt-5 text-[18px] font-bold text-ink">Apotek Al Amin 2</h3>
+              <p class="text-[14px] font-semibold text-brand-700">Kotakulon</p>
+              <p class="mt-3 flex-1 text-[14px] leading-relaxed text-ink-soft">Jl. Diponegoro No.28, Purbosari, Kotakulon, Kec. Bondowoso</p>
+              <p class="mt-2 text-[12px] text-ink-muted">Dekat Dabasah, Sekarputih</p>
+              <div class="mt-5 flex w-full flex-col gap-2">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Apotek%20Al%20Amin%202%20Jl.%20Diponegoro%20No.28%20Kotakulon%20Bondowoso" target="_blank" rel="noopener" class="btn group inline-flex items-center justify-center gap-2 rounded-full border border-brand-200 px-4 py-2.5 text-[14px] font-semibold text-brand-700 hover:bg-brand-50">Petunjuk Arah <i data-lucide="arrow-right" class="panah h-4 w-4"></i></a>
+                <button type="button" class="text-[13px] font-semibold text-ink-muted underline-offset-4 hover:text-ink hover:underline" @click="peta = 2; document.getElementById('peta-cabang').scrollIntoView({ behavior: 'smooth', block: 'center' })">Lihat di peta</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="peta-cabang" class="reveal relative mt-10 h-[340px] overflow-hidden rounded-[28px] border border-garis bg-brand-50 shadow-kartu sm:h-[420px]">
+          <iframe title="Peta lokasi cabang Apotek Al Amin" class="absolute inset-0 h-full w-full" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  src="https://maps.google.com/maps?q=Apotek%20Al%20Amin%20Jl.%20Imam%20Bonjol%20No.3%20Kademangan%20Bondowoso&amp;z=16&amp;output=embed" :src="petaSrc()"></iframe>
+          <div class="absolute left-3 top-3 flex flex-wrap gap-1.5 rounded-full bg-white/95 p-1.5 shadow-kartu">
+            <button type="button" class="rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-200" :class="peta === 0 ? 'bg-ink text-white' : 'text-ink-soft hover:bg-brand-50'" @click="peta = 0" :aria-pressed="(peta === 0).toString()">Kademangan</button>
+            <button type="button" class="rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-200" :class="peta === 1 ? 'bg-ink text-white' : 'text-ink-soft hover:bg-brand-50'" @click="peta = 1" :aria-pressed="(peta === 1).toString()">Tapen</button>
+            <button type="button" class="rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors duration-200" :class="peta === 2 ? 'bg-ink text-white' : 'text-ink-soft hover:bg-brand-50'" @click="peta = 2" :aria-pressed="(peta === 2).toString()">Kotakulon</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. EDUKASI: EMBED INSTAGRAM ===================== -->
+    <section id="edukasi" class="bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-xl">
+            <h2 class="reveal text-[2rem] font-bold leading-tight text-ink sm:text-[2.5rem]">Edukasi dari <span class="text-brand-600">apoteker kami.</span></h2>
+            <p class="reveal mt-4 text-[17px] leading-relaxed text-ink-soft" style="--d:60ms">Cara menyimpan obat, beda tanggal kedaluwarsa dan batas pakai, sampai waktu minum vitamin. Langsung dari Instagram kami.</p>
+          </div>
+          <a href="https://www.instagram.com/alaminfarmabondowoso/" data-blog-alt target="_blank" rel="noopener" class="reveal btn group inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-ink/10 bg-white px-5 py-3 text-[14px] font-semibold text-ink hover:border-brand-300" style="--d:120ms">
+            <svg class="h-4 w-4 text-brand-600" aria-hidden="true"><use href="#ikon-ig"/></svg> <span data-blog-label>Ikuti @alaminfarmabondowoso</span>
+          </a>
+        </div>
+
+        <div id="ig-grid" class="geser-hp -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-3">
+          <div class="ig-slot reveal w-[88%] min-w-[300px] shrink-0 snap-center md:w-auto md:min-w-0">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dc_KfkIH89_/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:20px; margin:0; max-width:540px; min-width:280px; width:100%;">
+              <a href="https://www.instagram.com/p/Dc_KfkIH89_/" target="_blank" rel="noopener" class="ig-cadangan">
+                <span class="flex h-full flex-col rounded-[20px] border border-garis bg-krem p-6">
+                  <span class="flex items-center gap-2.5 text-[14px] font-semibold text-ink"><span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-b from-brand-400 to-brand-500 text-white"><svg class="h-3.5 w-6" aria-hidden="true"><use href="#logo-mark"/></svg></span>alaminfarmabondowoso</span>
+                  <span class="mt-6 font-judul text-[22px] font-bold leading-snug text-ink">Expired Date &amp; BUD pada obat. Apa bedanya?</span>
+                  <span class="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">Tanggal kedaluwarsa berlaku untuk kemasan yang belum dibuka. Setelah dibuka, obat punya batas pakai sendiri yang bisa jauh lebih singkat.</span>
+                  <span class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-brand-700"><svg class="h-4 w-4" aria-hidden="true"><use href="#ikon-ig"/></svg> Lihat postingan di Instagram</span>
+                </span>
+              </a>
+            </blockquote>
+          </div>
+          <div class="ig-slot reveal w-[88%] min-w-[300px] shrink-0 snap-center md:w-auto md:min-w-0" style="--d:60ms">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dc3ZbVQn102/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:20px; margin:0; max-width:540px; min-width:280px; width:100%;">
+              <a href="https://www.instagram.com/p/Dc3ZbVQn102/" target="_blank" rel="noopener" class="ig-cadangan">
+                <span class="flex h-full flex-col rounded-[20px] border border-garis bg-krem p-6">
+                  <span class="flex items-center gap-2.5 text-[14px] font-semibold text-ink"><span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-b from-brand-400 to-brand-500 text-white"><svg class="h-3.5 w-6" aria-hidden="true"><use href="#logo-mark"/></svg></span>alaminfarmabondowoso</span>
+                  <span class="mt-6 font-judul text-[22px] font-bold leading-snug text-ink">Kapan waktu yang tepat minum vitamin &amp; mineral?</span>
+                  <span class="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">Waktu minum ternyata memengaruhi kenyamanan dan penyerapannya. Vitamin larut lemak umumnya lebih baik diminum bersama makanan.</span>
+                  <span class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-brand-700"><svg class="h-4 w-4" aria-hidden="true"><use href="#ikon-ig"/></svg> Lihat postingan di Instagram</span>
+                </span>
+              </a>
+            </blockquote>
+          </div>
+          <div class="ig-slot reveal w-[88%] min-w-[300px] shrink-0 snap-center md:col-span-2 md:w-auto md:min-w-0 lg:col-span-1" style="--d:120ms">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DdGxXCgn7Jf/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:20px; margin:0 auto; max-width:540px; min-width:280px; width:100%;">
+              <a href="https://www.instagram.com/p/DdGxXCgn7Jf/" target="_blank" rel="noopener" class="ig-cadangan">
+                <span class="flex h-full flex-col rounded-[20px] border border-garis bg-krem p-6">
+                  <span class="flex items-center gap-2.5 text-[14px] font-semibold text-ink"><span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-b from-brand-400 to-brand-500 text-white"><svg class="h-3.5 w-6" aria-hidden="true"><use href="#logo-mark"/></svg></span>alaminfarmabondowoso</span>
+                  <span class="mt-6 font-judul text-[22px] font-bold leading-snug text-ink">Sudah benar cara menyimpan obat di rumah?</span>
+                  <span class="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">Simpan di tempat sejuk dan kering, jauh dari sinar matahari dan jangkauan anak. Hindari kamar mandi yang lembap.</span>
+                  <span class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-brand-700"><svg class="h-4 w-4" aria-hidden="true"><use href="#ikon-ig"/></svg> Lihat postingan di Instagram</span>
+                </span>
+              </a>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 8. TESTIMONI ===================== -->
+    <section id="testimoni" class="bg-krem py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 class="reveal text-[2rem] font-bold leading-tight text-ink sm:text-[2.5rem]">Cerita dari <span class="text-brand-600">pelanggan.</span></h2>
+          <!-- CATATAN: tiga ulasan di bawah adalah CONTOH TAMPILAN. Ganti dengan ulasan asli pelanggan (dengan izin), lalu hapus label "Contoh" dan catatan ini. -->
+          <p class="reveal inline-flex w-fit items-center gap-2 rounded-full border border-dashed border-brand-300 bg-white px-4 py-2 text-[12px] font-medium text-brand-800" style="--d:60ms"><i data-lucide="info" class="h-4 w-4"></i> Contoh tampilan. Ulasan asli segera menyusul.</p>
+        </div>
+        <div class="geser-hp -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
+          <figure class="reveal flex w-[84%] shrink-0 snap-center flex-col rounded-[24px] border border-garis bg-white p-6 shadow-kartu sm:w-[60%] md:w-auto">
+            <div class="flex items-center justify-between"><span class="flex gap-0.5 text-brand-500" aria-label="Rating 5 dari 5"><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i></span><span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Contoh</span></div>
+            <blockquote class="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft">“Resep dari dokter saya foto lalu kirim ke WhatsApp. Stoknya langsung dikonfirmasi, datang ke apotek tinggal ambil.”</blockquote>
+            <figcaption class="mt-5 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-[13px] font-bold text-brand-800">IR</span><span class="text-[14px]"><b class="block font-semibold text-ink">Ibu R. (contoh)</b><span class="text-ink-muted">Kotakulon</span></span></figcaption>
+          </figure>
+          <figure class="reveal flex w-[84%] shrink-0 snap-center flex-col rounded-[24px] border border-garis bg-white p-6 shadow-kartu sm:w-[60%] md:w-auto" style="--d:60ms">
+            <div class="flex items-center justify-between"><span class="flex gap-0.5 text-brand-500" aria-label="Rating 5 dari 5"><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i></span><span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Contoh</span></div>
+            <blockquote class="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft">“Bingung pilih vitamin untuk bapak. Apotekernya sabar menjelaskan, bahkan memberi tahu jam minum yang pas.”</blockquote>
+            <figcaption class="mt-5 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-[13px] font-bold text-brand-800">BS</span><span class="text-[14px]"><b class="block font-semibold text-ink">Bapak S. (contoh)</b><span class="text-ink-muted">Tapen</span></span></figcaption>
+          </figure>
+          <figure class="reveal flex w-[84%] shrink-0 snap-center flex-col rounded-[24px] border border-garis bg-white p-6 shadow-kartu sm:w-[60%] md:w-auto" style="--d:120ms">
+            <div class="flex items-center justify-between"><span class="flex gap-0.5 text-brand-500" aria-label="Rating 5 dari 5"><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i><i data-lucide="star" class="h-4 w-4 fill-current"></i></span><span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Contoh</span></div>
+            <blockquote class="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft">“Obat yang saya cari kosong di mana-mana. Di sini dipesankan, dua hari kemudian dikabari sudah siap.”</blockquote>
+            <figcaption class="mt-5 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-[13px] font-bold text-brand-800">NA</span><span class="text-[14px]"><b class="block font-semibold text-ink">Mbak N. (contoh)</b><span class="text-ink-muted">Kademangan</span></span></figcaption>
+          </figure>
+        </div>
+        <p class="reveal mt-8 text-center text-[15px] text-ink-soft">Pernah berbelanja di Apotek Al Amin? <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin memberi ulasan tentang pelayanan Apotek Al Amin:" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline underline-offset-4">Kirim ulasan Anda</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== 9. FORMULIR KONSULTASI (GAS) ===================== -->
+    <section id="kontak" class="bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative overflow-hidden rounded-[32px] bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 p-6 sm:p-10 lg:p-12">
+          <div class="pola-titik pointer-events-none absolute -right-6 -top-6 h-40 w-40 opacity-30 [filter:brightness(3)]" aria-hidden="true"></div>
+          <div class="relative grid items-center gap-10 lg:grid-cols-2">
+            <div class="text-ink">
+              <span class="grid h-14 w-14 place-items-center rounded-full bg-white/90 text-brand-600"><i data-lucide="message-circle-heart" class="h-6 w-6"></i></span>
+              <h2 class="mt-6 text-[2rem] font-bold leading-tight sm:text-[2.5rem]">Konsultasi gratis dengan apoteker</h2>
+              <p class="mt-4 max-w-md text-[17px] leading-relaxed text-ink/80">Tinggalkan nama dan nomor WhatsApp. Apoteker kami yang menghubungi Anda, biasanya di jam kerja cabang.</p>
+              <ul class="mt-6 grid gap-2.5 text-[15px] text-ink/85">
+                <li class="flex items-center gap-2.5"><i data-lucide="circle-check" class="h-5 w-5 shrink-0"></i> Penggunaan &amp; aturan minum obat</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="circle-check" class="h-5 w-5 shrink-0"></i> Efek samping &amp; interaksi obat</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="circle-check" class="h-5 w-5 shrink-0"></i> Pilihan vitamin &amp; suplemen</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="circle-check" class="h-5 w-5 shrink-0"></i> Ketersediaan &amp; pre-order obat</li>
+              </ul>
+              <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin bertanya." target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-2 font-judul text-[20px] font-bold hover:underline">
+                <svg class="h-6 w-6" aria-hidden="true"><use href="#ikon-wa"/></svg> 0896-7365-7700
+              </a>
+            </div>
+
+            <form id="leadForm" class="rounded-[24px] bg-white p-6 shadow-angkat sm:p-8" novalidate aria-describedby="formAlert">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="fld" data-k="nama">
+                  <label for="f-nama" class="text-[13px] font-semibold text-ink">Nama lengkap <span class="text-rose-600">*</span></label>
+                  <input id="f-nama" name="nama" type="text" autocomplete="name" maxlength="80" required placeholder="Masukkan nama Anda"
+                         class="mt-1.5 w-full rounded-xl border-garis bg-krem px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted/70 focus:border-brand-500 focus:bg-white focus:ring-brand-500">
+                  <p class="galat mt-1.5 text-xs font-semibold text-rose-600"></p>
+                </div>
+                <div class="fld" data-k="kontak">
+                  <label for="f-kontak" class="text-[13px] font-semibold text-ink">Nomor WhatsApp <span class="text-rose-600">*</span></label>
+                  <input id="f-kontak" name="kontak" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required placeholder="08xx-xxxx-xxxx"
+                         class="mt-1.5 w-full rounded-xl border-garis bg-krem px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted/70 focus:border-brand-500 focus:bg-white focus:ring-brand-500">
+                  <p class="galat mt-1.5 text-xs font-semibold text-rose-600"></p>
+                </div>
+                <div class="fld" data-k="cabang">
+                  <label for="f-cabang" class="text-[13px] font-semibold text-ink">Cabang terdekat <span class="text-rose-600">*</span></label>
+                  <select id="f-cabang" name="cabang" required class="mt-1.5 w-full rounded-xl border-garis bg-krem px-4 py-3 text-[15px] text-ink focus:border-brand-500 focus:bg-white focus:ring-brand-500">
+                    <option value="">Pilih cabang</option>
+                    <option>Apotek Al Amin (Kademangan)</option>
+                    <option>Apotek Al Amin 1 (Tapen)</option>
+                    <option>Apotek Al Amin 2 (Kotakulon)</option>
+                    <option>Belum tahu / terserah</option>
+                  </select>
+                  <p class="galat mt-1.5 text-xs font-semibold text-rose-600"></p>
+                </div>
+                <div class="fld" data-k="paket">
+                  <label for="f-paket" class="text-[13px] font-semibold text-ink">Keperluan <span class="text-rose-600">*</span></label>
+                  <select id="f-paket" name="paket" required class="mt-1.5 w-full rounded-xl border-garis bg-krem px-4 py-3 text-[15px] text-ink focus:border-brand-500 focus:bg-white focus:ring-brand-500">
+                    <option value="">Pilih keperluan</option>
+                    <option>Konsultasi dengan apoteker</option>
+                    <option>Cek ketersediaan obat</option>
+                    <option>Tebus resep dokter</option>
+                    <option>Vitamin &amp; suplemen</option>
+                    <option>Lainnya</option>
+                  </select>
+                  <p class="galat mt-1.5 text-xs font-semibold text-rose-600"></p>
+                </div>
+                <div class="fld sm:col-span-2" data-k="pesan">
+                  <label for="f-pesan" class="text-[13px] font-semibold text-ink">Pesan <span class="font-normal text-ink-muted">(nama obat, pertanyaan)</span></label>
+                  <textarea id="f-pesan" name="pesan" rows="3" maxlength="1000" placeholder="Contoh: Apakah ada vitamin D untuk lansia? Kapan sebaiknya diminum?"
+                            class="mt-1.5 w-full resize-y rounded-xl border-garis bg-krem px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted/70 focus:border-brand-500 focus:bg-white focus:ring-brand-500"></textarea>
+                  <p class="galat mt-1.5 text-xs font-semibold text-rose-600"></p>
+                </div>
+                <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                  <label for="f-website">Website</label>
+                  <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+              </div>
+              <button id="submitBtn" type="submit" class="btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 text-[15px] font-semibold text-white hover:bg-ink/90">
+                <i data-lucide="send" class="h-5 w-5"></i> Kirim Sekarang
+              </button>
+              <p class="mt-4 text-center text-[12px] leading-relaxed text-ink-muted">Dengan mengirim, Anda setuju dihubungi via WhatsApp. <span class="whitespace-nowrap"><button type="button" class="font-semibold text-brand-700 underline underline-offset-2" @click="privasi = true">Kebijakan privasi</button>.</span></p>
+              <div id="formAlert" class="hidden" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 10. FAQ ===================== -->
+    <section id="faq" class="bg-krem py-20 sm:py-24">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-4">
+          <h2 class="reveal text-[2rem] font-bold leading-tight text-ink sm:text-[2.5rem]">Pertanyaan <span class="text-brand-600">yang sering muncul.</span></h2>
+          <p class="reveal mt-4 text-[17px] leading-relaxed text-ink-soft" style="--d:60ms">Belum ketemu jawabannya? Tanyakan langsung ke admin kami.</p>
+          <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya punya pertanyaan:" target="_blank" rel="noopener" class="reveal btn mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-semibold text-white" style="--d:120ms">
+            <svg class="h-4 w-4" aria-hidden="true"><use href="#ikon-wa"/></svg> Tanya Admin
+          </a>
+        </div>
+        <div class="grid gap-3 lg:col-span-8" x-data="{ buka: 0 }">
+          <div class="reveal rounded-2xl border border-garis bg-white">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[16px] font-semibold text-ink sm:px-6" @click="buka = buka === 0 ? null : 0" :aria-expanded="(buka === 0).toString()" aria-controls="faq-0">Apakah konsultasi dengan apoteker benar-benar gratis?<span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition-transform duration-200 ease-kurva" :class="buka === 0 && 'rotate-180'"><i data-lucide="chevron-down" class="h-4 w-4"></i></span></button></h3>
+            <div id="faq-0" x-show="buka === 0" x-transition:enter="transition duration-200 ease-kurva" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="px-5 pb-5 text-[15px] leading-relaxed text-ink-soft sm:px-6">Ya. Konsultasi seputar obat, vitamin, dan suplemen gratis, langsung di apotek atau lewat WhatsApp. Tidak ada kewajiban membeli.</div>
+          </div>
+          <div class="reveal rounded-2xl border border-garis bg-white" style="--d:40ms">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[16px] font-semibold text-ink sm:px-6" @click="buka = buka === 1 ? null : 1" :aria-expanded="(buka === 1).toString()" aria-controls="faq-1">Bagaimana cara cek stok obat sebelum datang?<span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition-transform duration-200 ease-kurva" :class="buka === 1 && 'rotate-180'"><i data-lucide="chevron-down" class="h-4 w-4"></i></span></button></h3>
+            <div id="faq-1" x-show="buka === 1" x-cloak x-transition:enter="transition duration-200 ease-kurva" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="px-5 pb-5 text-[15px] leading-relaxed text-ink-soft sm:px-6">Kirim nama obat atau foto kemasan/resep ke WhatsApp admin <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin cek stok obat:" target="_blank" rel="noopener" class="font-semibold text-brand-700 underline underline-offset-2">0896-7365-7700</a>, atau pakai tombol <button type="button" class="font-semibold text-brand-700 underline underline-offset-2" @click="cekStok = true">Cek Stok Obat</button>. Admin mengecek ketersediaannya di cabang tujuan Anda.</div>
+          </div>
+          <div class="reveal rounded-2xl border border-garis bg-white" style="--d:80ms">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[16px] font-semibold text-ink sm:px-6" @click="buka = buka === 2 ? null : 2" :aria-expanded="(buka === 2).toString()" aria-controls="faq-2">Obat yang saya cari tidak tersedia. Bisa dipesankan?<span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition-transform duration-200 ease-kurva" :class="buka === 2 && 'rotate-180'"><i data-lucide="chevron-down" class="h-4 w-4"></i></span></button></h3>
+            <div id="faq-2" x-show="buka === 2" x-cloak x-transition:enter="transition duration-200 ease-kurva" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="px-5 pb-5 text-[15px] leading-relaxed text-ink-soft sm:px-6">Bisa. Tunjukkan resep atau foto kemasan obatnya, tim kami melacak ketersediaannya dari distributor resmi, lalu mengabari Anda begitu obat siap diambil. <a href="#pre-order" class="font-semibold text-brand-700 underline underline-offset-2">Lihat caranya</a>.</div>
+          </div>
+          <div class="reveal rounded-2xl border border-garis bg-white" style="--d:120ms">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[16px] font-semibold text-ink sm:px-6" @click="buka = buka === 3 ? null : 3" :aria-expanded="(buka === 3).toString()" aria-controls="faq-3">Apakah obat di Apotek Al Amin asli?<span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition-transform duration-200 ease-kurva" :class="buka === 3 && 'rotate-180'"><i data-lucide="chevron-down" class="h-4 w-4"></i></span></button></h3>
+            <div id="faq-3" x-show="buka === 3" x-cloak x-transition:enter="transition duration-200 ease-kurva" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="px-5 pb-5 text-[15px] leading-relaxed text-ink-soft sm:px-6">Ya. Semua produk dijamin 100% original dari distributor resmi, mulai dari obat resep, suplemen, hingga obat herbal.</div>
+          </div>
+          <div class="reveal rounded-2xl border border-garis bg-white" style="--d:160ms">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[16px] font-semibold text-ink sm:px-6" @click="buka = buka === 4 ? null : 4" :aria-expanded="(buka === 4).toString()" aria-controls="faq-4">Apakah bisa menebus resep dokter?<span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition-transform duration-200 ease-kurva" :class="buka === 4 && 'rotate-180'"><i data-lucide="chevron-down" class="h-4 w-4"></i></span></button></h3>
+            <div id="faq-4" x-show="buka === 4" x-cloak x-transition:enter="transition duration-200 ease-kurva" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="px-5 pb-5 text-[15px] leading-relaxed text-ink-soft sm:px-6">Bisa. Bawa resep asli ke cabang terdekat. Sesuai aturan, obat keras (bertanda huruf <b>K</b> dalam lingkaran merah) hanya dapat diserahkan dengan resep dokter, demi keamanan Anda.</div>
+          </div>
+          <div class="reveal rounded-2xl border border-garis bg-white" style="--d:200ms">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[16px] font-semibold text-ink sm:px-6" @click="buka = buka === 5 ? null : 5" :aria-expanded="(buka === 5).toString()" aria-controls="faq-5">Di mana saja lokasi Apotek Al Amin?<span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition-transform duration-200 ease-kurva" :class="buka === 5 && 'rotate-180'"><i data-lucide="chevron-down" class="h-4 w-4"></i></span></button></h3>
+            <div id="faq-5" x-show="buka === 5" x-cloak x-transition:enter="transition duration-200 ease-kurva" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="px-5 pb-5 text-[15px] leading-relaxed text-ink-soft sm:px-6">Ada 3 cabang: <b>Apotek Al Amin</b> di Jl. Imam Bonjol PJKA No.3, Kademangan; <b>Apotek Al Amin 1</b> di Jl. Raya Situbondo No.5, Jurang Sapi, Tapen; dan <b>Apotek Al Amin 2</b> di Jl. Diponegoro No.28, Kotakulon. <a href="#cabang" class="font-semibold text-brand-700 underline underline-offset-2">Lihat peta</a>.</div>
+          </div>
+          <div class="reveal rounded-2xl border border-garis bg-white" style="--d:240ms">
+            <h3><button type="button" class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left text-[16px] font-semibold text-ink sm:px-6" @click="buka = buka === 6 ? null : 6" :aria-expanded="(buka === 6).toString()" aria-controls="faq-6">Jam berapa Apotek Al Amin buka?<span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition-transform duration-200 ease-kurva" :class="buka === 6 && 'rotate-180'"><i data-lucide="chevron-down" class="h-4 w-4"></i></span></button></h3>
+            <div id="faq-6" x-show="buka === 6" x-cloak x-transition:enter="transition duration-200 ease-kurva" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" class="px-5 pb-5 text-[15px] leading-relaxed text-ink-soft sm:px-6">Jam operasional dapat berbeda di setiap cabang. Untuk memastikan, hubungi admin WhatsApp kami sebelum berkunjung.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 11. CTA PENUTUP ===================== -->
+    <section class="bg-white py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col items-start gap-6 rounded-[28px] bg-ink p-8 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex items-center gap-5">
+            <span class="hidden h-16 w-16 shrink-0 place-items-center rounded-full bg-gradient-to-b from-brand-400 to-brand-500 text-white sm:grid"><svg class="h-7 w-11" aria-hidden="true"><use href="#logo-mark"/></svg></span>
+            <div>
+              <h2 class="text-[1.6rem] font-bold leading-tight sm:text-[2rem]">Butuh obat hari ini?</h2>
+              <p class="mt-1 text-[16px] text-white/70">Cek stoknya dulu, gratis dan tanpa antre.</p>
+            </div>
+          </div>
+          <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <button type="button" @click="cekStok = true" class="btn inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-[15px] font-semibold text-white hover:bg-white/5"><i data-lucide="search" class="h-5 w-5"></i> Cek Stok Obat</button>
+            <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin bertanya." target="_blank" rel="noopener" class="btn inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-3.5 text-[15px] font-semibold text-ink hover:bg-brand-400"><svg class="h-5 w-5" aria-hidden="true"><use href="#ikon-wa"/></svg> Chat WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-garis bg-krem pb-28 pt-14 text-ink-soft sm:pb-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <a href="#beranda" class="flex items-center gap-2.5" aria-label="Apotek Al Amin, kembali ke atas">
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-b from-brand-400 to-brand-500 text-white"><svg class="h-5 w-8" aria-hidden="true"><use href="#logo-mark"/></svg></span>
+            <span class="leading-tight"><span class="block font-judul text-[16px] font-bold text-ink">Apotek Al Amin</span><span class="block text-[12px] font-medium text-brand-700">PT Alamin Farma · sejak 2014</span></span>
+          </a>
+          <p class="mt-5 max-w-sm text-[14px] leading-relaxed">Apotek keluarga Bondowoso. Obat &amp; suplemen 100% original, konsultasi apoteker gratis, dan pre-order obat khusus di 3 cabang.</p>
+          <div class="mt-6 flex gap-2.5">
+            <a href="https://www.instagram.com/alaminfarmabondowoso/" target="_blank" rel="noopener" aria-label="Instagram Apotek Al Amin" class="btn grid h-11 w-11 place-items-center rounded-full border border-garis bg-white text-ink hover:border-brand-300 hover:text-brand-700"><svg class="h-5 w-5" aria-hidden="true"><use href="#ikon-ig"/></svg></a>
+            <a href="https://www.tiktok.com/@alaminfarmabondowoso" target="_blank" rel="noopener" aria-label="TikTok Apotek Al Amin" class="btn grid h-11 w-11 place-items-center rounded-full border border-garis bg-white text-ink hover:border-brand-300 hover:text-brand-700"><svg class="h-5 w-5" aria-hidden="true"><use href="#ikon-tt"/></svg></a>
+            <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin bertanya." target="_blank" rel="noopener" aria-label="WhatsApp Apotek Al Amin" class="btn grid h-11 w-11 place-items-center rounded-full border border-garis bg-white text-ink hover:border-brand-300 hover:text-brand-700"><svg class="h-5 w-5" aria-hidden="true"><use href="#ikon-wa"/></svg></a>
+          </div>
+        </div>
+        <nav class="lg:col-span-2" aria-label="Navigasi footer">
+          <h3 class="text-[14px] font-bold text-ink">Menu</h3>
+          <ul class="mt-4 space-y-2.5 text-[14px]">
+            <li><a href="#layanan" class="hover:text-brand-700">Layanan</a></li>
+            <li><a href="#pre-order" class="hover:text-brand-700">Pre-order obat</a></li>
+            <li><a href="#cabang" class="hover:text-brand-700">Cabang</a></li>
+            <li><a href="#edukasi" class="hover:text-brand-700">Edukasi</a></li>
+            <li><a href="#faq" class="hover:text-brand-700">FAQ</a></li>
+            <li><a href="#edukasi" data-blog class="hover:text-brand-700">Blog</a></li>
+          </ul>
+        </nav>
+        <div class="lg:col-span-3">
+          <h3 class="text-[14px] font-bold text-ink">Cabang</h3>
+          <ul class="mt-4 space-y-3.5 text-[14px]">
+            <li><b class="block font-semibold text-ink">Apotek Al Amin</b>Jl. Imam Bonjol PJKA No.3, Kademangan</li>
+            <li><b class="block font-semibold text-ink">Apotek Al Amin 1</b>Jl. Raya Situbondo No.5, Jurang Sapi, Tapen</li>
+            <li><b class="block font-semibold text-ink">Apotek Al Amin 2</b>Jl. Diponegoro No.28, Kotakulon</li>
+          </ul>
+        </div>
+        <div class="lg:col-span-3">
+          <h3 class="text-[14px] font-bold text-ink">Hubungi</h3>
+          <ul class="mt-4 space-y-2.5 text-[14px]">
+            <li><a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin bertanya." target="_blank" rel="noopener" class="hover:text-brand-700">WhatsApp 0896-7365-7700</a></li>
+            <li><a href="https://www.instagram.com/alaminfarmabondowoso/" target="_blank" rel="noopener" class="hover:text-brand-700">@alaminfarmabondowoso</a></li>
+            <li><a href="#kontak" class="hover:text-brand-700">Formulir konsultasi</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="mt-12 rounded-2xl border border-garis bg-white p-4 text-[12px] leading-relaxed text-ink-muted">Informasi di situs ini bersifat edukasi umum dan tidak menggantikan saran dokter. Selalu baca aturan pakai dan konsultasikan dengan apoteker atau dokter sebelum menggunakan obat.</p>
+      <div class="mt-8 flex flex-col gap-4 border-t border-garis pt-6 text-[12px] sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span data-tahun>2026</span> PT Alamin Farma · Apotek Al Amin Bondowoso</p>
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          <button type="button" class="hover:text-brand-700" @click="privasi = true">Kebijakan Privasi</button>
+          <a href="#beranda" class="inline-flex items-center gap-1 hover:text-brand-700">Kembali ke atas <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tombol WhatsApp melayang -->
+  <a href="https://wa.me/6289673657700" data-wa="Halo Apotek Al Amin, saya ingin konsultasi gratis dengan apoteker." target="_blank" rel="noopener"
+     class="btn denyut fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 isolate grid h-14 w-14 place-items-center rounded-full bg-brand-500 text-ink shadow-jingga"
+     :class="tergulir ? 'opacity-100' : 'pointer-events-none opacity-0'" aria-label="Chat WhatsApp Apotek Al Amin">
+    <svg class="h-7 w-7" aria-hidden="true"><use href="#ikon-wa"/></svg>
+  </a>
+
+  <!-- ===================== MODAL: CEK STOK ===================== -->
+  <div x-show="cekStok" x-cloak class="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="judul-stok">
+    <div class="absolute inset-0 bg-ink/50" @click="cekStok = false" x-show="cekStok" x-transition.opacity.duration.200ms></div>
+    <div x-show="cekStok" x-ref="panelStok" tabindex="-1"
+         x-transition:enter="kotak-modal" x-transition:enter-start="opacity-0 translate-y-full sm:translate-y-4 sm:scale-[.98]" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+         x-transition:leave="kotak-modal" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-full sm:translate-y-4 sm:scale-[.98]"
+         class="relative w-full rounded-t-[28px] bg-white p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-angkat outline-none sm:max-w-[480px] sm:rounded-[28px] sm:p-7">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="judul-stok" class="text-[22px] font-bold text-ink">Cek stok obat</h2>
+          <p class="mt-1 text-[14px] text-ink-soft">Tulis nama obatnya, kami teruskan ke admin cabang lewat WhatsApp.</p>
+        </div>
+        <button type="button" class="btn grid h-10 w-10 shrink-0 place-items-center rounded-full bg-krem text-ink" @click="cekStok = false" aria-label="Tutup"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <form class="mt-5 grid gap-4" @submit.prevent="kirimCekStok($event)">
+        <div>
+          <label for="s-obat" class="text-[13px] font-semibold text-ink">Nama obat / produk</label>
+          <input id="s-obat" name="obat" type="text" required maxlength="120" placeholder="Contoh: Vitamin D3 1000 IU" class="mt-1.5 w-full rounded-xl border-garis bg-krem px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted/70 focus:border-brand-500 focus:bg-white focus:ring-brand-500">
+        </div>
+        <div>
+          <label for="s-cabang" class="text-[13px] font-semibold text-ink">Cabang</label>
+          <select id="s-cabang" name="cabang" class="mt-1.5 w-full rounded-xl border-garis bg-krem px-4 py-3 text-[15px] text-ink focus:border-brand-500 focus:bg-white focus:ring-brand-500">
+            <option>Cabang mana saja</option>
+            <option>Apotek Al Amin (Kademangan)</option>
+            <option>Apotek Al Amin 1 (Tapen)</option>
+            <option>Apotek Al Amin 2 (Kotakulon)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-6 py-3.5 text-[15px] font-semibold text-ink shadow-jingga hover:bg-brand-400"><svg class="h-5 w-5" aria-hidden="true"><use href="#ikon-wa"/></svg> Tanyakan via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: SUKSES ===================== -->
+  <div x-show="sukses" x-cloak class="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="judul-sukses">
+    <div class="absolute inset-0 bg-ink/50" @click="sukses = false" x-show="sukses" x-transition.opacity.duration.200ms></div>
+    <div x-show="sukses" x-ref="panelSukses" tabindex="-1"
+         x-transition:enter="kotak-modal" x-transition:enter-start="opacity-0 translate-y-full sm:translate-y-4 sm:scale-[.98]" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+         x-transition:leave="kotak-modal" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-full sm:translate-y-4 sm:scale-[.98]"
+         class="relative w-full rounded-t-[28px] bg-white p-7 pb-[calc(1.75rem+env(safe-area-inset-bottom))] text-center shadow-angkat outline-none sm:max-w-[460px] sm:rounded-[28px] sm:pb-7">
+      <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50 text-emerald-600"><i data-lucide="circle-check" class="h-9 w-9"></i></span>
+      <h2 id="judul-sukses" class="mt-5 text-[24px] font-bold text-ink">Terima kasih, pesan terkirim!</h2>
+      <p class="mt-2 text-[15px] leading-relaxed text-ink-soft">Apoteker kami akan segera menghubungi Anda lewat WhatsApp. Ingin langsung ngobrol sekarang?</p>
+      <div class="mt-6 grid gap-2.5 sm:grid-cols-2">
+        <a :href="waSukses" href="https://wa.me/6289673657700" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-[14px] font-semibold text-ink shadow-jingga"><svg class="h-4 w-4" aria-hidden="true"><use href="#ikon-wa"/></svg> Lanjut di WhatsApp</a>
+        <button type="button" class="btn rounded-full border border-ink/10 px-5 py-3 text-[14px] font-semibold text-ink sm:order-first" @click="sukses = false">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: KEBIJAKAN PRIVASI ===================== -->
+  <div x-show="privasi" x-cloak class="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="judul-privasi">
+    <div class="absolute inset-0 bg-ink/50" @click="privasi = false" x-show="privasi" x-transition.opacity.duration.200ms></div>
+    <div x-show="privasi" x-ref="panelPrivasi" tabindex="-1"
+         x-transition:enter="kotak-modal" x-transition:enter-start="opacity-0 translate-y-full sm:translate-y-4 sm:scale-[.98]" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+         x-transition:leave="kotak-modal" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-full sm:translate-y-4 sm:scale-[.98]"
+         class="relative flex max-h-[88vh] max-h-[88dvh] w-full flex-col rounded-t-[28px] bg-white shadow-angkat outline-none sm:max-h-[82vh] sm:max-w-[620px] sm:rounded-[28px]">
+      <div class="flex items-start justify-between gap-4 border-b border-garis p-6">
+        <h2 id="judul-privasi" class="text-[20px] font-bold text-ink">Kebijakan Privasi</h2>
+        <button type="button" class="btn grid h-10 w-10 shrink-0 place-items-center rounded-full bg-krem text-ink" @click="privasi = false" aria-label="Tutup"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div class="prose prose-sm max-w-none overflow-y-auto overscroll-contain p-6 prose-headings:font-judul prose-headings:text-ink prose-p:text-ink-soft prose-li:text-ink-soft">
+        <p>Apotek Al Amin Bondowoso (PT Alamin Farma) menghargai privasi Anda. Kebijakan ini menjelaskan data apa yang kami kumpulkan melalui situs ini dan bagaimana kami menggunakannya.</p>
+        <h3>Data yang kami kumpulkan</h3>
+        <ul>
+          <li>Nama, nomor WhatsApp, cabang pilihan, keperluan, dan isi pesan yang Anda tulis di formulir.</li>
+          <li>Alamat halaman tempat formulir dikirim, untuk keperluan administrasi.</li>
+        </ul>
+        <h3>Penggunaan data</h3>
+        <ul>
+          <li>Menghubungi Anda kembali untuk konsultasi, informasi stok, atau menjawab pertanyaan.</li>
+          <li>Data tidak dijual dan tidak dibagikan kepada pihak lain.</li>
+        </ul>
+        <h3>Penyimpanan &amp; hak Anda</h3>
+        <p>Data disimpan di sistem internal kami dan hanya dapat diakses tim yang berwenang. Anda dapat meminta data Anda diperbarui atau dihapus kapan saja melalui WhatsApp admin <b>0896-7365-7700</b>.</p>
+        <p>Mohon tidak menuliskan informasi yang sangat pribadi (misalnya nomor identitas) di kolom pesan.</p>
+      </div>
+      <div class="border-t border-garis p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-5">
+        <button type="button" class="btn w-full rounded-full bg-ink px-5 py-3 text-[14px] font-semibold text-white" @click="privasi = false">Saya mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="position:fixed;bottom:0;left:0;right:0;padding:12px;background:#1F1408;color:#fff;text-align:center;font:14px sans-serif;z-index:99">
+      Aktifkan JavaScript untuk tampilan lengkap, atau hubungi kami di WhatsApp 0896-7365-7700.
+    </div>
+  </noscript>
+
+  <!-- ===================== SCRIPT ===================== -->
+  <script>
+    const gerakDikurangi = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.animasi === 'mati';
+    const tautanWA = (teks) => 'https://wa.me/' + PENGATURAN.WA_NOMOR + (teks ? '?text=' + encodeURIComponent(teks) : '');
+    const gasSiap = () => /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(PENGATURAN.GAS_URL);
+
+    const CABANG_PETA = [
+      'Apotek Al Amin Jl. Imam Bonjol No.3 Kademangan Bondowoso',
+      'Apotek Al Amin 1 Jl. Raya Situbondo No.5 Jurang Sapi Tapen Bondowoso',
+      'Apotek Al Amin 2 Jl. Diponegoro No.28 Kotakulon Bondowoso'
+    ];
+
+    /* ---------- Komponen Alpine utama ---------- */
+    document.addEventListener('alpine:init', () => {
+      Alpine.data('halaman', () => ({
+        menuBuka: false,
+        tergulir: false,
+        aktif: 'beranda',
+        peta: 0,
+        sukses: false,
+        privasi: false,
+        cekStok: false,
+        waSukses: tautanWA('Halo Apotek Al Amin, saya baru saja mengisi formulir di website.'),
+        init() {
+          const cek = () => { this.tergulir = window.scrollY > 24; };
+          cek();
+          window.addEventListener('scroll', cek, { passive: true });
+          window.addEventListener('lead:sukses', (e) => { this.waSukses = e.detail.wa; this.sukses = true; });
+          window.addEventListener('resize', () => { if (window.innerWidth >= 1024) this.menuBuka = false; }, { passive: true });
+          if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entri) => {
+              entri.forEach((en) => { if (en.isIntersecting) this.aktif = en.target.id; });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
+          }
+          // Kunci gulir halaman & kelola fokus saat modal terbuka
+          let asalFokus = null;
+          const kelolaModal = (buka, ref) => {
+            document.body.style.overflow = (this.sukses || this.privasi || this.cekStok) ? 'hidden' : '';
+            if (buka) {
+              asalFokus = document.activeElement;
+              this.$nextTick(() => {
+                const p = this.$refs[ref];
+                if (!p) return;
+                const kolom = p.querySelector('input:not([type=hidden])');
+                if (kolom && window.innerWidth > 860) kolom.focus({ preventScroll: true }); else p.focus({ preventScroll: true });
+              });
+            } else if (asalFokus && asalFokus.focus) { asalFokus.focus({ preventScroll: true }); asalFokus = null; }
+          };
+          this.$watch('sukses', (v) => kelolaModal(v, 'panelSukses'));
+          this.$watch('privasi', (v) => kelolaModal(v, 'panelPrivasi'));
+          this.$watch('cekStok', (v) => kelolaModal(v, 'panelStok'));
+        },
+        petaSrc() {
+          return 'https://maps.google.com/maps?q=' + encodeURIComponent(CABANG_PETA[this.peta]) + '&z=16&output=embed';
+        },
+        kirimCekStok(e) {
+          const f = e.target;
+          const obat = f.obat.value.trim();
+          if (!obat) { f.obat.focus(); return; }
+          const cabang = f.cabang.value;
+          const teks = 'Halo Apotek Al Amin, apakah tersedia: ' + obat + '?' + (cabang === 'Cabang mana saja' ? '' : ' (' + cabang + ')');
+          window.open(tautanWA(teks), '_blank', 'noopener');
+          f.reset();
+          this.cekStok = false;
+        },
+        tutupSemua() { this.menuBuka = false; this.sukses = false; this.privasi = false; this.cekStok = false; }
+      }));
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
+      document.querySelectorAll('[data-tahun]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+      document.querySelectorAll('[data-wa]').forEach((el) => { el.href = tautanWA(el.dataset.wa); });
+
+      if (PENGATURAN.BLOG_URL) {
+        document.querySelectorAll('[data-blog], [data-blog-alt]').forEach((el) => { el.href = PENGATURAN.BLOG_URL; el.target = '_blank'; el.rel = 'noopener'; });
+        document.querySelectorAll('[data-blog-label]').forEach((el) => { el.textContent = 'Kunjungi blog kami'; });
+      }
+
+      // Gulir halus ke bagian (eksplisit; html sengaja tanpa scroll-behavior)
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = a.getAttribute('href').slice(1);
+        const tujuan = id ? document.getElementById(id) : null;
+        if (!tujuan) return;
+        e.preventDefault();
+        tujuan.scrollIntoView({ behavior: gerakDikurangi() ? 'auto' : 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + id);
+        if (id === 'utama') tujuan.focus({ preventScroll: true });
+      });
+
+      // Muncul saat digulir
+      const elReveal = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || gerakDikurangi()) {
+        elReveal.forEach((el) => el.classList.remove('reveal'));
+      } else {
+        const io = new IntersectionObserver((entri, obs) => {
+          entri.forEach((en) => {
+            if (!en.isIntersecting) return;
+            const el = en.target;
+            el.addEventListener('animationend', function lepas(ev) {
+              if (ev.target !== el) return;
+              el.classList.remove('reveal', 'terlihat');
+              el.removeEventListener('animationend', lepas);
+            });
+            el.classList.add('terlihat');
+            obs.unobserve(el);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        elReveal.forEach((el) => io.observe(el));
+      }
+
+      initSlider();
+      initScene3D();
+      initInstagram();
+      initFormulir();
+    });
+
+    /* =========================================================
+     * SLIDESHOW BANNER: tirai + parallax + Ken Burns
+     * Jeda otomatis saat kursor di atas, tab disembunyikan, atau tidak terlihat
+     * ========================================================= */
+    function initSlider() {
+      const el = document.getElementById('slider');
+      if (!el) return;
+      const slides = Array.from(el.querySelectorAll('.slide'));
+      const titik = Array.from(document.querySelectorAll('.titik-slide [data-ke]'));
+      const isi = titik.map((t) => t.querySelector('.isi'));
+      const tombolJeda = el.querySelector('[data-slider="jeda"]');
+      let i = 0, berjalan = 0, terakhir = performance.now(), idRaf = 0;
+      let jedaHover = false, jedaManual = gerakDikurangi(), terlihat = true, sibuk = false;
+
+      function tandaiJeda() {
+        tombolJeda.setAttribute('aria-label', jedaManual ? 'Putar slideshow' : 'Jeda slideshow');
+        tombolJeda.querySelector('[data-ikon-jeda]').classList.toggle('hidden', jedaManual);
+        tombolJeda.querySelector('[data-ikon-putar]').classList.toggle('hidden', !jedaManual);
+      }
+      function tampil(n, arah) {
+        n = (n + slides.length) % slides.length;
+        if (n === i || sibuk) return;
+        sibuk = true;
+        const lama = slides[i], baru = slides[n];
+        slides.forEach((s) => s.classList.remove('keluar', 'keluar-kiri', 'keluar-kanan', 'masuk-kanan', 'masuk-kiri'));
+        lama.classList.remove('aktif');
+        lama.classList.add('keluar', arah < 0 ? 'keluar-kanan' : 'keluar-kiri');
+        lama.setAttribute('aria-hidden', 'true');
+        void baru.offsetWidth;
+        baru.classList.add('aktif', arah < 0 ? 'masuk-kiri' : 'masuk-kanan');
+        baru.removeAttribute('aria-hidden');
+        i = n; berjalan = 0;
+        titik.forEach((t, k) => t.setAttribute('aria-current', k === i ? 'true' : 'false'));
+        isi.forEach((b, k) => { if (k !== i) b.style.transform = 'scaleX(0)'; });
+        setTimeout(() => { lama.classList.remove('keluar', 'keluar-kiri', 'keluar-kanan'); sibuk = false; }, gerakDikurangi() ? 60 : 1150);
+      }
+      function putar(now) {
+        const dt = Math.min(100, now - terakhir);
+        terakhir = now;
+        if (!jedaHover && !jedaManual) {
+          berjalan += dt;
+          if (berjalan >= PENGATURAN.LAMA_SLIDE) tampil(i + 1, 1);
+        }
+        isi[i].style.transform = 'scaleX(' + Math.min(1, berjalan / PENGATURAN.LAMA_SLIDE) + ')';
+        idRaf = (terlihat && !document.hidden) ? requestAnimationFrame(putar) : 0;
+      }
+      function mulai() { if (!idRaf) { terakhir = performance.now(); idRaf = requestAnimationFrame(putar); } }
+
+      el.querySelector('[data-slider="berikut"]').addEventListener('click', () => tampil(i + 1, 1));
+      el.querySelector('[data-slider="sebelum"]').addEventListener('click', () => tampil(i - 1, -1));
+      tombolJeda.addEventListener('click', () => { jedaManual = !jedaManual; tandaiJeda(); });
+      titik.forEach((t, k) => t.addEventListener('click', () => tampil(k, k > i ? 1 : -1)));
+      el.addEventListener('mouseenter', () => { jedaHover = true; });
+      el.addEventListener('mouseleave', () => { jedaHover = false; });
+      el.addEventListener('focusin', () => { jedaHover = true; });
+      el.addEventListener('focusout', () => { jedaHover = false; });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); tampil(i + 1, 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); tampil(i - 1, -1); }
+      });
+      // Geser di layar sentuh
+      let x0 = null;
+      el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) x0 = e.clientX; });
+      el.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 45) tampil(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+      el.addEventListener('pointercancel', () => { x0 = null; });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((en) => { terlihat = en[0].isIntersecting; if (terlihat) mulai(); }).observe(el);
+      }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) mulai(); });
+      titik[0].setAttribute('aria-current', 'true');
+      tandaiJeda();
+      mulai();
+    }
+
+    /* =========================================================
+     * MOCKUP 3D (Three.js) — dimuat saat bagiannya hampir terlihat
+     * ========================================================= */
+    function initScene3D() {
+      const wadah = document.getElementById('panggung-3d');
+      if (!wadah || !('IntersectionObserver' in window)) return;
+      const bisaWebGL = (() => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
+      if (!bisaWebGL || (navigator.connection && navigator.connection.saveData)) return; // tetap pakai gambar cadangan
+      const io = new IntersectionObserver(async (en) => {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        try {
+          const modul = await import('./assets/js/apotek-3d.js');
+          modul.mulaiScene3D(wadah, { diam: gerakDikurangi() });
+        } catch (err) {
+          console.warn('[3D] memakai gambar cadangan:', err && err.message);
+        }
+      }, { rootMargin: '300px 0px' });
+      io.observe(wadah);
+    }
+
+    /* =========================================================
+     * EMBED INSTAGRAM — script Instagram dimuat saat bagiannya mendekat
+     * ========================================================= */
+    function initInstagram() {
+      const grid = document.getElementById('ig-grid');
+      if (!grid || !('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver((en) => {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        if (window.instgrm) { window.instgrm.Embeds.process(); return; }
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.instagram.com/embed.js';
+        s.onload = () => { if (window.instgrm) window.instgrm.Embeds.process(); };
+        document.body.appendChild(s);
+      }, { rootMargin: '400px 0px' });
+      io.observe(grid);
+    }
+
+    /* =========================================================
+     * FORMULIR LEAD → Google Apps Script → Google Sheets
+     * State: idle → mengirim (spinner, tombol terkunci) → sukses (modal) / gagal (cadangan WhatsApp)
+     * ========================================================= */
+    function initFormulir() {
+      const form = document.getElementById('leadForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const alertBox = document.getElementById('formAlert');
+      if (!form) return;
+      const isiTombol = submitBtn.innerHTML;
+      let mengirim = false;
+
+      form.addEventListener('input', (e) => { const f = e.target.closest('.fld.salah'); if (f) f.classList.remove('salah'); });
+      form.addEventListener('change', (e) => { const f = e.target.closest('.fld.salah'); if (f) f.classList.remove('salah'); });
+
+      const normalisasiWA = (v) => {
+        let d = String(v || '').replace(/\D/g, '');
+        if (d.startsWith('0')) d = '62' + d.slice(1);
+        else if (d.startsWith('8')) d = '62' + d;
+        return d;
+      };
+      const validasi = (data) => {
+        const galat = {};
+        if (data.nama.length < 2) galat.nama = 'Mohon isi nama Anda (minimal 2 huruf).';
+        if (!/^628\d{7,12}$/.test(data.kontak)) galat.kontak = 'Nomor WhatsApp belum valid. Contoh: 0812-3456-7890.';
+        if (!data.cabang) galat.cabang = 'Pilih cabang terdekat.';
+        if (!data.paket) galat.paket = 'Pilih keperluan Anda.';
+        return galat;
+      };
+      const tandaiGalat = (galat) => {
+        form.querySelectorAll('.fld.salah').forEach((f) => f.classList.remove('salah'));
+        let pertama = null;
+        Object.keys(galat).forEach((k) => {
+          const f = form.querySelector('.fld[data-k="' + k + '"]');
+          if (!f) return;
+          f.classList.add('salah');
+          f.querySelector('.galat').textContent = galat[k];
+          if (!pertama) pertama = f;
+        });
+        if (pertama) {
+          const i = pertama.querySelector('input, select, textarea');
+          if (i) i.focus({ preventScroll: true });
+          pertama.scrollIntoView({ block: 'center', behavior: gerakDikurangi() ? 'auto' : 'smooth' });
+        }
+      };
+      const pesanWA = (d) => 'Halo Apotek Al Amin, saya ' + d.nama + '.\n'
+        + 'Keperluan: ' + d.paket + '\n'
+        + 'Cabang: ' + d.cabang + (d.pesan ? '\nPesan: ' + d.pesan : '');
+      const tampilkanGagal = (d, teks) => {
+        alertBox.className = 'mt-5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-700';
+        alertBox.innerHTML = '';
+        const p = document.createElement('p');
+        p.textContent = teks || 'Maaf, pesan belum terkirim karena gangguan jaringan. Kirim langsung lewat WhatsApp saja, datanya sudah kami siapkan.';
+        const a = document.createElement('a');
+        a.href = tautanWA(pesanWA(d));
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.className = 'btn mt-3 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-white';
+        a.innerHTML = '<svg class="h-4 w-4" aria-hidden="true"><use href="#ikon-wa"/></svg> Kirim lewat WhatsApp';
+        alertBox.append(p, a);
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (mengirim) return;
+        const data = {
+          nama: form.nama.value.trim().replace(/\s+/g, ' '),
+          kontak: normalisasiWA(form.kontak.value),
+          cabang: form.cabang.value,
+          paket: form.paket ? form.paket.value : '',
+          pesan: form.pesan.value.trim(),
+          halaman: location.href.split('#')[0],
+          website: form.website.value
+        };
+        alertBox.className = 'hidden';
+        const galat = validasi(data);
+        if (Object.keys(galat).length) { tandaiGalat(galat); return; }
+
+        mengirim = true;
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+        submitBtn.innerHTML = '<span class="pemutar" aria-hidden="true"></span> Mengirim...';
+
+        try {
+          if (data.website) {
+            await new Promise((r) => setTimeout(r, 600));
+          } else {
+            if (!gasSiap()) throw new Error('GAS_BELUM_DIATUR');
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), PENGATURAN.BATAS_WAKTU);
+            const response = await fetch(PENGATURAN.GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(data),
+              redirect: 'follow',
+              signal: ctrl.signal
+            });
+            clearTimeout(timer);
+            const result = await response.json();
+            if (result.status !== 'success') {
+              if (result.fields) tandaiGalat(result.fields);
+              const galatServer = new Error(result.message || 'Gagal menyimpan data.');
+              galatServer.dariServer = true;
+              throw galatServer;
+            }
+          }
+          const waLanjut = tautanWA(pesanWA(data));
+          form.reset();
+          window.dispatchEvent(new CustomEvent('lead:sukses', { detail: { wa: waLanjut } }));
+        } catch (err) {
+          console.warn('[Formulir]', err && err.message);
+          let teks = null;
+          if (err && err.message === 'GAS_BELUM_DIATUR') teks = 'Formulir online sedang disiapkan. Silakan kirim pesan Anda lewat WhatsApp, datanya sudah kami siapkan.';
+          else if (err && err.name === 'AbortError') teks = 'Koneksi terlalu lama. Silakan kirim lewat WhatsApp saja, datanya sudah kami siapkan.';
+          else if (err && err.dariServer) teks = err.message + ' Atau kirim langsung lewat WhatsApp:';
+          tampilkanGagal(data, teks);
+        } finally {
+          mengirim = false;
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+          submitBtn.innerHTML = isiTombol;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

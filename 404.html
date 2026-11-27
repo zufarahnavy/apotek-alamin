@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halaman tidak ditemukan | Apotek Al Amin Bondowoso</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F7931E">
+  <style>
+    *{box-sizing:border-box;margin:0}
+    body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:#FFFBF5;color:#1F1408;text-align:center}
+    .logo{width:84px;height:84px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#FFAA36,#F7931E);box-shadow:0 14px 34px -12px rgba(229,122,11,.55)}
+    .logo svg{width:50px;height:31px}
+    h1{font-size:28px;font-weight:800;margin-top:24px;letter-spacing:-.01em}
+    p{color:#4A3B2C;margin-top:10px;line-height:1.6;max-width:420px}
+    .aksi{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+    a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+    a:hover{transform:translateY(-2px)} a:active{transform:scale(.98)}
+    .utama{background:#F7931E;color:#1F1408}
+    .kedua{border:1px solid rgba(31,20,8,.12);color:#1F1408;background:#fff}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="196 253 692 426" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"><path fill-rule="evenodd" d="M432 262 L205 670 L662 670 Z M400 440 L463 440 L463 510 L527 510 L527 577 L463 577 L463 640 L400 640 L400 577 L335 577 L335 510 L400 510 Z"/><path d="M645 262 L878 670 L722 670 L572 393 Z"/></svg>
+    </div>
+    <h1>Halaman tidak ditemukan</h1>
+    <p>Maaf, halaman yang Anda cari tidak tersedia. Kembali ke beranda atau hubungi admin kami lewat WhatsApp.</p>
+    <div class="aksi">
+      <a class="utama" id="ke-beranda" href="/">Kembali ke Beranda</a>
+      <a class="kedua" href="https://wa.me/6289673657700?text=Halo%20Apotek%20Al%20Amin%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+  </main>
+  <script>
+    // Situs proyek GitHub Pages ada di /nama-repo/, sedangkan domain sendiri ada di /
+    (function () {
+      var seg = location.pathname.split('/').filter(Boolean);
+      var akar = /\.github\.io$/.test(location.hostname) && seg.length ? '/' + seg[0] + '/' : '/';
+      document.getElementById('ke-beranda').href = akar;
+    })();
+  </script>
+</body>
+</html>
